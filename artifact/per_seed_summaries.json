@@ -1,0 +1,272 @@
+{
+  "schema_version": "flood-v1-public-seed-summaries-v1",
+  "study_name": "Flood Effect Replication Study v1 — Fixed Future Space, Three Seeds",
+  "source": {
+    "aggregate_sha256": "8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc",
+    "implementation_commit": "b90b429a175b60c209823a5470b49711734baf07",
+    "preregistration_manifest_sha256": "0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e"
+  },
+  "evidence_boundary": {
+    "terminal": "DEVELOPMENT_FLOOD_EFFECT_REPLICATION_SUPPORTED",
+    "formal_evidence": false,
+    "fog_integration": false,
+    "replay_valid": true,
+    "cleanup_valid": true,
+    "permissions_valid": true,
+    "redaction_valid": true
+  },
+  "seeds": [
+    {
+      "seed_id": "rep_seed_01",
+      "hit_counts": {
+        "checkpoint_hits": 14,
+        "completion_hits": 2,
+        "misses": 0,
+        "obstacle_hits": 0
+      },
+      "ordinary_failures": {
+        "proposal_binding": 0,
+        "proposal_binding_error_codes": {},
+        "schema_failure": 2,
+        "schema_failure_error_codes": {
+          "CLOUD_RESPONSE_CONTENT_INVALID": 1,
+          "CLOUD_RESPONSE_SCHEMA_INVALID": 1
+        },
+        "worker_transport": 2,
+        "worker_transport_error_codes": {
+          "CLOUD_RESPONSE_CONTENT_INVALID": 1,
+          "CLOUD_RESPONSE_SCHEMA_INVALID": 1
+        }
+      },
+      "prefix_summaries": [
+        {
+          "counterfactual_post_reveal_task_steps": 32,
+          "useful_hits": 9,
+          "width": 8
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 22,
+          "useful_hits": 13,
+          "width": 16
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 14,
+          "useful_hits": 16,
+          "width": 32
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 14,
+          "useful_hits": 16,
+          "width": 64
+        }
+      ],
+      "t0_compute": {
+        "accounted_failed_probes": 1022,
+        "accounted_task_steps": 3066,
+        "accounted_tokens": 1081620,
+        "attempted_calls": 1024,
+        "failure_terminal_count": 2,
+        "terminal_counts": {
+          "binding_rejected": 0,
+          "execution_failed": 0,
+          "scheduler_aborted": 0,
+          "valid_execution": 1022,
+          "worker_transport_failed": 2
+        }
+      },
+      "total_compute": {
+        "cold": {
+          "accounted_task_steps": 48,
+          "accounted_tokens": 13051,
+          "attempted_calls": 16,
+          "failed_probes": 16
+        },
+        "flood": {
+          "accounted_task_steps": 3080,
+          "accounted_tokens": 1093070,
+          "attempted_calls": 1038,
+          "failed_probes": 1022
+        },
+        "on_demand": {
+          "accounted_task_steps": 3072,
+          "accounted_tokens": 1084255,
+          "attempted_calls": 1024,
+          "failed_probes": 1024
+        }
+      },
+      "call_terminal_counts": {
+        "binding_rejected": 0,
+        "execution_failed": 0,
+        "scheduler_aborted": 0,
+        "valid_execution": 2076,
+        "worker_transport_failed": 2
+      }
+    },
+    {
+      "seed_id": "rep_seed_02",
+      "hit_counts": {
+        "checkpoint_hits": 13,
+        "completion_hits": 3,
+        "misses": 0,
+        "obstacle_hits": 0
+      },
+      "ordinary_failures": {
+        "proposal_binding": 0,
+        "proposal_binding_error_codes": {},
+        "schema_failure": 0,
+        "schema_failure_error_codes": {},
+        "worker_transport": 0,
+        "worker_transport_error_codes": {}
+      },
+      "prefix_summaries": [
+        {
+          "counterfactual_post_reveal_task_steps": 35,
+          "useful_hits": 7,
+          "width": 8
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 26,
+          "useful_hits": 12,
+          "width": 16
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 13,
+          "useful_hits": 16,
+          "width": 32
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 13,
+          "useful_hits": 16,
+          "width": 64
+        }
+      ],
+      "t0_compute": {
+        "accounted_failed_probes": 1024,
+        "accounted_task_steps": 3072,
+        "accounted_tokens": 1080892,
+        "attempted_calls": 1024,
+        "failure_terminal_count": 0,
+        "terminal_counts": {
+          "binding_rejected": 0,
+          "execution_failed": 0,
+          "scheduler_aborted": 0,
+          "valid_execution": 1024,
+          "worker_transport_failed": 0
+        }
+      },
+      "total_compute": {
+        "cold": {
+          "accounted_task_steps": 48,
+          "accounted_tokens": 13075,
+          "attempted_calls": 16,
+          "failed_probes": 16
+        },
+        "flood": {
+          "accounted_task_steps": 3085,
+          "accounted_tokens": 1091549,
+          "attempted_calls": 1037,
+          "failed_probes": 1024
+        },
+        "on_demand": {
+          "accounted_task_steps": 3072,
+          "accounted_tokens": 1085090,
+          "attempted_calls": 1024,
+          "failed_probes": 1024
+        }
+      },
+      "call_terminal_counts": {
+        "binding_rejected": 0,
+        "execution_failed": 0,
+        "scheduler_aborted": 0,
+        "valid_execution": 2077,
+        "worker_transport_failed": 0
+      }
+    },
+    {
+      "seed_id": "rep_seed_03",
+      "hit_counts": {
+        "checkpoint_hits": 13,
+        "completion_hits": 3,
+        "misses": 0,
+        "obstacle_hits": 0
+      },
+      "ordinary_failures": {
+        "proposal_binding": 0,
+        "proposal_binding_error_codes": {},
+        "schema_failure": 2,
+        "schema_failure_error_codes": {
+          "CLOUD_RESPONSE_CONTENT_INVALID": 1,
+          "CLOUD_RESPONSE_SCHEMA_INVALID": 1
+        },
+        "worker_transport": 2,
+        "worker_transport_error_codes": {
+          "CLOUD_RESPONSE_CONTENT_INVALID": 1,
+          "CLOUD_RESPONSE_SCHEMA_INVALID": 1
+        }
+      },
+      "prefix_summaries": [
+        {
+          "counterfactual_post_reveal_task_steps": 36,
+          "useful_hits": 7,
+          "width": 8
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 19,
+          "useful_hits": 13,
+          "width": 16
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 13,
+          "useful_hits": 16,
+          "width": 32
+        },
+        {
+          "counterfactual_post_reveal_task_steps": 13,
+          "useful_hits": 16,
+          "width": 64
+        }
+      ],
+      "t0_compute": {
+        "accounted_failed_probes": 1023,
+        "accounted_task_steps": 3069,
+        "accounted_tokens": 1080494,
+        "attempted_calls": 1024,
+        "failure_terminal_count": 1,
+        "terminal_counts": {
+          "binding_rejected": 0,
+          "execution_failed": 0,
+          "scheduler_aborted": 0,
+          "valid_execution": 1023,
+          "worker_transport_failed": 1
+        }
+      },
+      "total_compute": {
+        "cold": {
+          "accounted_task_steps": 48,
+          "accounted_tokens": 13063,
+          "attempted_calls": 16,
+          "failed_probes": 16
+        },
+        "flood": {
+          "accounted_task_steps": 3082,
+          "accounted_tokens": 1091115,
+          "attempted_calls": 1037,
+          "failed_probes": 1023
+        },
+        "on_demand": {
+          "accounted_task_steps": 3069,
+          "accounted_tokens": 1083562,
+          "attempted_calls": 1024,
+          "failed_probes": 1023
+        }
+      },
+      "call_terminal_counts": {
+        "binding_rejected": 0,
+        "execution_failed": 0,
+        "scheduler_aborted": 0,
+        "valid_execution": 2075,
+        "worker_transport_failed": 2
+      }
+    }
+  ]
+}

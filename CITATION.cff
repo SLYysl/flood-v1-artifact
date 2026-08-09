@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the Flood preprint and this repository."
+title: "Flood v1 Public Artifact: Harness-Multiplied Executable Futures Before Task Reveal"
+type: dataset
+version: 1.0.0
+date-released: 2026-08-10
+authors:
+  - family-names: Yin
+    given-names: ShiLin
+    email: syin31437@gmail.com
+    affiliation: Independent Researcher
+repository-code: "https://github.com/SLYysl/flood-v1-artifact"
+url: "https://github.com/SLYysl/flood-v1-artifact"
+keywords:
+  - AI agents
+  - speculative execution
+  - executable futures
+  - multi-agent systems
+  - reproducibility

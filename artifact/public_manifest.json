@@ -1,0 +1,32 @@
+{
+  "schema_version": "flood-v1-public-manifest-v1",
+  "artifact_version": "1.0.0",
+  "release_scope": "Sanitized analysis artifact for the fixed-future, three-seed development study",
+  "source_evidence": {
+    "aggregate_report_sha256": "8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc",
+    "implementation_commit": "b90b429a175b60c209823a5470b49711734baf07",
+    "preregistration_manifest_sha256": "0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e"
+  },
+  "files": [
+    {
+      "path": "artifact/per_world_results.csv",
+      "bytes": 14398,
+      "sha256": "6d9a5fc9e1ac066956bdc89f279d2870eac6406dc44a761819de47c3df0cd310"
+    },
+    {
+      "path": "artifact/per_seed_summaries.json",
+      "bytes": 7653,
+      "sha256": "35f95fff87c7d74ccf7a221473eb5a0d1e0080cd352311a3b0a7bf80f11ccd7b"
+    },
+    {
+      "path": "artifact/preregistration_manifest.json",
+      "bytes": 2146,
+      "sha256": "0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e"
+    },
+    {
+      "path": "artifact/reported_results.json",
+      "bytes": 4211,
+      "sha256": "6fcf6f3cc28287f7d5728967d1a199a4018106d62f13fd65e30e7ad8e8f10c2d"
+    }
+  ]
+}

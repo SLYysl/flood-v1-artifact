@@ -1,0 +1,207 @@
+{
+  "evidence_boundary": {
+    "cleanup_valid": true,
+    "fog_integration": false,
+    "formal_evidence": false,
+    "permissions_valid": true,
+    "redaction_valid": true,
+    "replay_valid": true,
+    "terminal": "DEVELOPMENT_FLOOD_EFFECT_REPLICATION_SUPPORTED"
+  },
+  "exact_tests": {
+    "cold_minus_flood": {
+      "extreme_assignments": 1,
+      "observed_statistic": 104,
+      "total_assignments": 65536
+    },
+    "on_demand_minus_flood": {
+      "extreme_assignments": 1,
+      "observed_statistic": 9173,
+      "total_assignments": 65536
+    }
+  },
+  "hit_counts": {
+    "checkpoint_hits": 40,
+    "completion_hits": 8,
+    "misses": 0,
+    "obstacle_hits": 0
+  },
+  "latency_seconds": {
+    "cold": {
+      "iqr": [
+        6.24,
+        6.68
+      ],
+      "median": 6.32,
+      "range": [
+        6.02,
+        6.91
+      ]
+    },
+    "flood": {
+      "iqr": [
+        6.13,
+        6.68
+      ],
+      "median": 6.3,
+      "range": [
+        0.0,
+        6.91
+      ]
+    },
+    "on_demand": {
+      "iqr": [
+        7.62,
+        13.89
+      ],
+      "median": 13.02,
+      "range": [
+        6.68,
+        19.88
+      ]
+    }
+  },
+  "ordinary_failures": {
+    "proposal_binding": 0,
+    "proposal_binding_error_codes": {},
+    "schema_failure": 4,
+    "schema_failure_error_codes": {
+      "CLOUD_RESPONSE_CONTENT_INVALID": 2,
+      "CLOUD_RESPONSE_SCHEMA_INVALID": 2
+    },
+    "worker_transport": 4,
+    "worker_transport_error_codes": {
+      "CLOUD_RESPONSE_CONTENT_INVALID": 2,
+      "CLOUD_RESPONSE_SCHEMA_INVALID": 2
+    }
+  },
+  "position_differences": {
+    "cold_minus_flood": [
+      7,
+      6,
+      7,
+      7,
+      7,
+      6,
+      7,
+      7,
+      6,
+      6,
+      7,
+      6,
+      6,
+      6,
+      7,
+      6
+    ],
+    "on_demand_minus_flood": [
+      574,
+      570,
+      574,
+      574,
+      574,
+      573,
+      574,
+      574,
+      573,
+      573,
+      574,
+      573,
+      573,
+      573,
+      574,
+      573
+    ]
+  },
+  "post_reveal": {
+    "accounted_tokens": {
+      "cold": 39189,
+      "flood": 32728,
+      "on_demand": 3252907
+    },
+    "failed_probes": {
+      "cold": 48,
+      "flood": 0,
+      "on_demand": 3071
+    },
+    "model_calls": {
+      "cold": 48,
+      "flood": 40,
+      "on_demand": 3072
+    },
+    "task_steps": {
+      "cold": 144,
+      "flood": 40,
+      "on_demand": 9213
+    }
+  },
+  "provenance": {
+    "aggregate_sha256": "8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc",
+    "implementation_commit": "b90b429a175b60c209823a5470b49711734baf07",
+    "preregistration_manifest_sha256": "0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e"
+  },
+  "schema_version": "flood-v1-public-reproduction-v1",
+  "study_name": "Flood Effect Replication Study v1 — Fixed Future Space, Three Seeds",
+  "successes": {
+    "cold": 48,
+    "flood": 48,
+    "on_demand": 48
+  },
+  "t0_compute": {
+    "accounted_failed_probes": 3069,
+    "accounted_task_steps": 9207,
+    "accounted_tokens": 3243006,
+    "attempted_calls": 3072,
+    "failure_terminal_count": 3,
+    "terminal_counts": {
+      "binding_rejected": 0,
+      "execution_failed": 0,
+      "scheduler_aborted": 0,
+      "valid_execution": 3069,
+      "worker_transport_failed": 3
+    }
+  },
+  "total_compute": {
+    "cold": {
+      "accounted_task_steps": 144,
+      "accounted_tokens": 39189,
+      "attempted_calls": 48,
+      "failed_probes": 48
+    },
+    "flood": {
+      "accounted_task_steps": 9247,
+      "accounted_tokens": 3275734,
+      "attempted_calls": 3112,
+      "failed_probes": 3069
+    },
+    "on_demand": {
+      "accounted_task_steps": 9213,
+      "accounted_tokens": 3252907,
+      "attempted_calls": 3072,
+      "failed_probes": 3071
+    }
+  },
+  "width_coverage": [
+    {
+      "counterfactual_post_reveal_task_steps": 103,
+      "useful_hits": 23,
+      "width": 8
+    },
+    {
+      "counterfactual_post_reveal_task_steps": 67,
+      "useful_hits": 38,
+      "width": 16
+    },
+    {
+      "counterfactual_post_reveal_task_steps": 40,
+      "useful_hits": 48,
+      "width": 32
+    },
+    {
+      "counterfactual_post_reveal_task_steps": 40,
+      "useful_hits": 48,
+      "width": 64
+    }
+  ],
+  "worlds_per_arm": 48
+}

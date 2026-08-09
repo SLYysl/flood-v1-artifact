@@ -1,0 +1,80 @@
+\section{Results}
+\label{sec:results}
+
+All three seed identities satisfied the nine frozen seed rules, and the exact
+cross-seed procedure returned the umbrella terminal
+\texttt{DEVELOPMENT\_FLOOD\_EFFECT\_}\allowbreak
+\texttt{REPLICATION\_SUPPORTED}. This label is
+reported verbatim; it denotes support under the development protocol, not a
+production or formal-evidence claim.
+
+\subsection{Final success and post-reveal work}
+
+Every condition completed every revealed world: 48/48 for Flood, Cold, and
+OnDemand. The study therefore does not show a success-rate advantage. It shows
+a difference in when the successful work was performed.
+
+\postRevealResultsTable
+
+As shown in \cref{tab:post-reveal-results}, Flood used 40 post-reveal calls
+and 40 task steps. Cold used 48 calls and 144 steps. OnDemand used 3,072 calls
+and 9,213 steps. Accounted post-reveal tokens were 32,728, 39,189, and
+3,252,907, respectively. In task-step terms, Flood moved 104 of the 144 Cold
+steps and 9,173 of the 9,213 OnDemand steps off the post-reveal path. These are
+temporal work-shifting statements; they do not erase the corresponding
+pre-reveal computation.
+
+\subsection{Exact paired comparisons}
+
+The observed pooled Cold-minus-Flood statistic was 104. All 16 position-level
+differences were positive and ranged from 6 to 7 steps. Exactly one of 65,536
+sign assignments was at least as extreme as the observation, an exact fraction
+of $1/65{,}536$ (one-sided $p=1.53\times10^{-5}$) at the frozen $0.025$
+threshold.
+
+The observed OnDemand-minus-Flood statistic was 9,173. All 16 position-level
+differences were positive and ranged from 570 to 574 steps. Again, one of
+65,536 sign assignments was at least as extreme (one-sided
+$p=1.53\times10^{-5}$).
+Within each seed, the median
+paired difference was 2 steps for Cold minus Flood and 191 steps for OnDemand
+minus Flood; no seed reversed direction.
+
+\subsection{Receipt-bound reuse}
+
+Flood produced eight completion hits and 40 checkpoint hits. A completion hit
+required no post-reveal continuation, while each checkpoint hit required one
+registered continuation step. Every selected hit was receipt bound. The study
+recorded no obstacle hit and no miss. Thus, the empirical support comes from
+verified completions and resumable partial state, not from model confidence or
+semantic similarity.
+
+\subsection{Observed latency}
+
+Median observed time from reveal to the first correct artifact was 6.30 s for
+Flood, 6.32 s for Cold, and 13.02 s for OnDemand (rounded from the exact
+aggregate rational values). Tukey-hinge interquartile intervals were
+[6.13, 6.68] s, [6.24, 6.68] s, and [7.62, 13.89] s, respectively. Observed
+ranges were [0.00, 6.91] s, [6.02, 6.91] s, and [6.68, 19.88] s. Flood's eight
+completion hits contributed zero post-reveal execution time; checkpoint
+continuations occupied the remainder. Flood and Cold had similar medians
+despite the task-step difference.
+
+Elapsed time is descriptive rather than the co-primary endpoint. The temporal
+blindness boundary prevents interleaving $T_0$ and $T_1$ calls, so provider and
+machine drift cannot be eliminated as in an ordinary randomized latency
+benchmark. The deterministic work counts and the observed latency point in the
+same direction against OnDemand; only the work counts show a clear separation
+from Cold.
+
+\subsection{Total compute}
+
+\totalComputeTable
+
+The total-compute picture in \cref{tab:total-compute} reverses any simple
+efficiency narrative. Flood attempted 3,112 calls and accounted 3,275,734
+tokens, compared with 48 calls and 39,189 tokens for Cold. Flood's totals are
+close to OnDemand because the broad arms execute the same candidate width on
+opposite sides of reveal; Flood additionally required 40 continuation calls.
+The supported benefit is readiness under budgeted over-computation, not fewer
+overall calls or tokens.

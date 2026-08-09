@@ -1,0 +1,82 @@
+\section{Authority and Lifecycle Boundaries}
+\label{sec:authority}
+
+Pre-executing a plausible future is useful only if a wrong future cannot turn
+into an unauthorized commitment. Flood therefore separates duration, compute,
+and permission at three lifecycle levels.
+
+\subsection{Service, campaign, and worker}
+
+The \emph{Flood Service} is the only long-lived entity. It exists while the
+operator has enabled it and is pauseable and revocable. A service owns neither
+unbounded compute nor standing permission for consequential action.
+
+A \emph{campaign} is a finite exploration episode rooted at a frozen
+authoritative state. It has a goal region, an immutable budget, a cancellation
+path, and one terminal record. The fixed experiment is one such campaign per
+seed. A cloud pulse is also a campaign, not a permanent increase in authority.
+
+A \emph{worker branch} is short-lived. It receives exactly one bounded local
+task and an isolated workspace. It expires, cannot spawn recursively, and
+cannot convert a model response into shared experience. This limit prevents a
+large logical population from becoming a recursively expanding population.
+
+\subsection{Direction, execution, and admission authority}
+
+Flood distinguishes three decisions that ordinary agent loops often combine.
+First, the Main Agent directs exploration: it selects a region, proposes a
+campaign, or asks for escalation. Second, the Harness authorizes execution
+inside a frozen envelope and owns credentials and budgets. Third, the
+environment admits evidence after checking a receipt. A worker has none of
+these three authorities in full. It proposes a registered route and executes
+only after the Harness binds that proposal to a valid descriptor.
+
+Pre-reveal branches may create stageable artifacts in disposable environments.
+They may not independently deploy, publish, purchase, send a message, mutate a
+production service, operate a physical device, or write trusted long-term
+memory. Serving such an artifact requires a fresh task-specific check after
+reveal. Technical reversibility alone is insufficient because a speculative
+worker may otherwise borrow the operator's identity for an unrequested external
+action.
+
+\subsection{Resource authority and foreground priority}
+
+Large logical width is compatible with small physical concurrency. A local
+governor can treat workers as queued jobs and schedule them only when resource
+headroom exists. The relevant controls include model residency, maximum active
+generations, CPU and accelerator share, memory pressure, temperature, storage,
+and a foreground-latency threshold. Pausing the service stops new work and
+invalidates any delegated cloud-pulse launch that has not yet begun.
+
+V1 defines these controls but does not report a longitudinal user-device study.
+Accordingly, we do not state that background execution has no visible impact.
+The empirical result concerns a fixed campaign with frozen concurrency, not a
+daemon running during ordinary laptop use.
+
+\subsection{Evidence admission and fail-closed behavior}
+
+Evidence admission is independent of worker fluency. The Harness
+checks schema validity, proposal-to-lens binding, registered action identity,
+execution receipt, artifact digest, expected file inventory, verification
+result, and cleanup. Incomplete usage accounting or contradictory identity is
+an integrity condition, not a low-quality sample. Ordinary model or transport
+failure can remain a worker failure when its terminal and accounting are
+complete; uncertainty about whether an action happened cannot be silently
+treated as a retryable failure.
+
+This boundary is motivated by the development failures in
+\cref{sec:failures}. Several early transports returned syntactically plausible
+or successfully delivered responses that failed the runtime contract. The
+architecture therefore treats provider success, proposal validity, action
+execution, and evidence admission as separate events.
+
+\subsection{Threat boundary}
+
+The reported containers deny network access and host writes, but this is not a
+complete security evaluation of an always-on personal agent. Persistent agents
+create cross-time authority risks when untrusted text can later become a
+memory, schedule, skill, or action \citep{maloyan2026sleeper}. Flood's
+lifecycle split and receipt provenance address part of that problem, but v1
+does not test prompt injection, credential compromise, multi-user isolation,
+or adversarial local applications. Those remain deployment blockers rather
+than implied properties of the experimental sandbox.

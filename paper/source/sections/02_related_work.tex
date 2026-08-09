@@ -1,0 +1,87 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\paragraph{Reactive agents, planning, and reflection.}
+ReAct interleaves task-specific reasoning and action
+\citep{yao2022react}, while systems such as SWE-agent expose an interface through
+which a model edits and tests a repository \citep{yang2024sweagent}. Planning
+methods decompose a known problem \citep{wang2023plansolve}; Tree of Thoughts
+and language-agent tree search expand and evaluate alternative branches after
+the problem is available \citep{yao2023tot,zhou2023lats}. Reflection methods
+instead use self-feedback or observed failure to revise a current attempt
+\citep{shinn2023reflexion,madaan2023selfrefine}, and anticipatory reflection can
+look for weaknesses before committing within a known task
+\citep{wang2024devils}. Flood does not replace these reasoning policies. It
+moves a Harness-owned population of environment executions to the other side
+of the task-reveal boundary. In our controlled study, \coldarm{} represents a
+reactive route and \ondemandarm{} represents request-time breadth search. We do
+not report a head-to-head implementation of every published planner or
+reflector; the consequences of that choice appear in \cref{sec:limitations}.
+
+\paragraph{Experience, workflows, and persistent agents.}
+ExpeL extracts reusable lessons from prior tasks, Agent Workflow Memory induces
+procedures for later use, and Reflexion carries verbal feedback across attempts
+\citep{zhao2023expel,wang2024awm,shinn2023reflexion}. Voyager combines an
+automatic curriculum with environment-verified executable skills in a
+long-lived embodied agent \citep{wang2023voyager}. Generative Agents maintain
+memory, reflection, and plans for persistent simulated actors
+\citep{park2023generative}. These systems establish that persistent experience
+and executable skills are not new. Flood's retained unit is narrower: evidence
+that a candidate future branch has already completed, reached a resumable state,
+or encountered a mechanically observed obstacle under a particular root and
+authority envelope.
+
+\paragraph{Proactive and idle-time assistance.}
+Proactive Agent frames assistance before an explicit request and introduces a
+benchmark for deciding when and how to intervene \citep{lu2024proactive}.
+ProAct is the closest conceptual neighbor to Flood: it predicts future needs
+from conversation and persistent memory, spends idle-time compute acquiring
+evidence, produces provenance-linked artifacts, and re-predicts as interaction
+continues \citep{hu2026proact}. A separate temporal-graph approach shows that a
+compact on-device model can continuously process activity events and decide
+when to invoke a larger model \citep{liu2026trigger}. These results preclude a
+claim that Flood introduced proactive prediction, re-anchoring, idle-time
+preparation, or a local-small/cloud-large split. Flood focuses instead on a
+large Harness-scheduled population of isolated environment branches and on the
+receipt contract by which partial execution can cross the reveal boundary.
+
+\paragraph{Speculative execution for agents.}
+Speculative tool-call serving predicts tool invocations while a known request
+is being generated and caches or isolates their outputs
+\citep{nichols2025spectools,sui2026paste}. Speculate with Memory uses a smaller
+model to pre-launch likely next steps during environment idle time, retains
+transition and error experience across tasks, and preserves the non-speculative
+actor trajectory \citep{li2026specmemory}. These systems hide latency inside a
+known request or task trajectory. Flood moves work across the request boundary:
+at $T_0$ the exact next task is controller-hidden, and at $T_1$ a selector may
+serve only evidence sealed before reveal. This timing exchange produces more
+wasted branches in return for readiness when a compatible branch is present.
+
+\paragraph{Model tiering and logical multi-agent fabrics.}
+SwiftSage combines a fast policy with a slower language model
+\citep{lin2023swiftsage}. AutoGen establishes a framework for multiple
+model-backed roles and conversations \citep{wu2023autogen}. Flood therefore
+does not claim that mixing model sizes or multiplying logical agents is itself
+novel. The relevant composition is that the Harness instantiates \emph{many}
+non-recursive workers before task reveal, gives every candidate an isolated
+workspace and evidence lifecycle, and may time-slice them through one or a few
+loaded small models.
+
+\paragraph{Always-on agent platforms and authority.}
+AutoGPT, OpenClaw, and Hermes Agent provide current examples of autonomous,
+persistent, self-hosted, scheduled, or subagent-capable platforms
+\citep{autogpt2026,openclaw2026,hermes2026}. Their official descriptions do not
+by themselves establish high-width execution over unrevealed candidate futures.
+They do make authority boundaries relevant to continuous operation. Persistent
+prompt injection can cross time through stored schedules,
+memories, or actions \citep{maloyan2026sleeper}. Flood consequently treats
+local exploration, cloud escalation, evidence admission, and consequential
+serving as distinct permissions rather than properties inherited from an
+always-running process.
+
+The nearest systems cover most individual ingredients. The bounded research
+object in this paper is the \emph{Harness-multiplied executable-future
+frontier}: high logical width before exact task reveal, environment-verified
+partial world state, reveal-time matching, and a separate execution-authority
+plane. Our experiment evaluates the work-shifting consequence of that object,
+not a general superiority claim over proactive, planning, or memory agents.

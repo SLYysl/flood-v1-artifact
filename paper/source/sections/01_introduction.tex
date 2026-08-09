@@ -1,0 +1,76 @@
+\section{Introduction}
+\label{sec:introduction}
+
+An agent normally begins useful environment work only after a user or another
+agent has stated the next task. Planning, search, and reflection can improve
+what happens after that point, but their model calls, tool probes, and recovery
+steps remain on the response path. This timing matters when a request exposes a
+wide search problem and useful compute was available beforehand. Predicting one
+next request and acting on it is brittle and can spend the user's authority on
+work that was never requested.
+
+Flood studies a different operating point: execute a bounded population of
+candidate futures before the exact task is revealed, retain only
+environment-verified state, and select compatible evidence after reveal. The
+system is a Harness rather than a new foundation model. One or a few local
+small-model backends, including models with no native subagent facility, can be
+presented with many independent short contexts. The Harness turns those calls
+into a large population of logical workers, each with a frozen task, budget,
+workspace, event stream, and terminal. ``Large'' therefore means candidate
+breadth. It need not mean many resident model copies or equally large physical
+concurrency.
+
+Each worker explores one branch in a rollback-capable environment. A model
+response alone is not reusable experience. The Harness admits a branch only
+when the environment can bind it to a completion receipt, a resumable
+checkpoint, or an observed obstacle. When the authoritative state changes, the
+frontier is re-anchored: compatible evidence can remain available, stale or
+revoked branches are retired, and the current state becomes the root of the
+next bounded frontier. This defines a continuously moving executable future,
+not an unbounded background conversation.
+
+Two scheduling regimes realize the same contract. Ambient local exploration is
+intended to use operator-owned compute subject to foreground and thermal
+governors. When much greater breadth is justified, a user or an explicitly
+delegated Main Agent may authorize a finite cloud pulse with frozen call,
+token, cost, time, concurrency, and side-effect ceilings. Direction,
+execution, and evidence admission remain separate authorities. V1 defines this
+dual-tempo architecture but evaluates only a finite high-width campaign; it
+does not claim that an always-on laptop service is already unobtrusive.
+
+The empirical question is narrower than the architecture. In a
+preregistered, programmatically generated future space, can receipt-bound
+execution before task reveal reduce the work remaining after reveal without
+reducing final success? We compare Flood with a reactive single route and with
+the same 64-worker breadth launched only after reveal. All three conditions
+completed all 48 generated worlds. Flood required 40 post-reveal task steps,
+compared with 144 for the single route and 9,213 for request-time breadth. The
+gain was purchased with pre-reveal computation: Flood used 3,112 total model
+calls, versus 48 for the reactive arm. The supported result is response-path
+readiness under controlled over-computation, not lower total cost.
+
+This paper makes four contributions. The first three specify the bare-Flood
+architecture; the fourth receives the main empirical test in v1.
+
+\begin{enumerate}
+  \item It defines the \emph{executable-future frontier}: a continuously
+    re-anchored population of candidate world states whose reusable units are
+    environment-verified completions, checkpoints, and obstacles.
+  \item It specifies Harness-owned logical multiplicity, by which one or a few
+    non-agentic model backends can service many isolated, non-recursive workers
+    under physical resource limits.
+  \item It separates the long-lived service, finite campaigns, short-lived
+    workers, and reveal-time serving authority, including a bounded distinction
+    between ambient local work and authorized cloud pulses.
+  \item It reports a preregistered three-seed development study with reactive
+    and request-time-search baselines, exact paired tests, width ablation,
+    token/call/latency accounting, and failed-path diagnostics.
+\end{enumerate}
+
+Flood does not claim priority for proactive assistance, idle-time computation,
+small/large-model routing, model-backed logical agents, or speculative tool
+execution. Each has substantial precedent
+\citep{lu2024proactive,hu2026proact,lin2023swiftsage,wu2023autogen,sui2026paste}.
+The claim evaluated here is their narrower composition around high-width
+execution \emph{before} task reveal, receipt-bound partial world state, and an
+explicit reveal and authority boundary.

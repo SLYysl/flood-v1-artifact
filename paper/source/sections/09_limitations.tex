@@ -1,0 +1,75 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\evidenceStatusTable
+
+\paragraph{Controlled future family.}
+The main result comes from one frozen programmatic generator. Its 192
+request--transition pairs are diverse enough to test hidden truth, exact
+matching, checkpoints, and temporal accounting, but they are not a sample of
+real user requests. The 64-lens inventory was designed over this family, and
+zero misses were observed. Width 32 or 64 reaching 48/48 useful hits therefore
+does not imply comparable coverage under natural, shifted, or adversarial
+requests. A separately frozen shifted-future falsification study is still
+pending and contributes no result to this version.
+
+\paragraph{Limited statistical units.}
+The three seeds reproduce 16 common structural positions. Our exact sign test
+appropriately treats those 16 positions, rather than all 48 worlds, as the
+analysis units. The result establishes consistent direction inside this
+generator; it does not estimate population-scale effect size. Provider time and
+machine state also cannot be randomized freely across $T_0$ and $T_1$ without
+violating temporal blindness, so latency is descriptive.
+
+\paragraph{Baseline scope.}
+The experiment includes an ordinary reactive single route and a request-time
+64-worker search arm. It does not instantiate a named planning algorithm,
+Reflection, or ProAct under the same task interface. \ondemandarm{} performs the
+same breadth after the task is known, but cannot show whether a stronger
+adaptive planner could find
+the answer with substantially less request-time work. A reflection arm is also
+of limited meaning in these short mechanically checked worlds, where failure
+recovery is not the main source of success. Conference-scale evaluation should
+add adaptive planning and reflection policies in longer, failure-bearing tasks.
+
+\paragraph{Model and provider scope.}
+The positive replication used one frozen cloud model/provider configuration.
+Local Qwen studies established pieces of the worker and diagnostic interface,
+not the end-to-end effect. Several development variants failed proposal or
+schema contracts, showing that transport success does not transfer the result
+across models. The current evidence therefore cannot separate the general
+Harness mechanism from model-specific behavior in open-ended environments.
+
+\paragraph{Logical width is not local throughput.}
+The study validates a population of 64 logical workers per generated world and
+3,072 Flood pre-reveal worker calls in aggregate. Its provider concurrency was
+64 and its environment concurrency was 16. This does not show that a personal
+computer can keep an equally wide frontier resident, nor that doing so is
+silent, thermally acceptable, energy efficient, or free of foreground latency.
+One or a few local models can serve many workers by queuing or time-slicing in
+the architecture, but that deployment claim requires longitudinal measurement.
+
+\paragraph{Readiness is not resource efficiency.}
+Flood used far more total calls and tokens than \coldarm{} and slightly more
+than \ondemandarm{}. The result concerns when verified work becomes available,
+not whether speculative breadth is economically or environmentally justified.
+V1 does not learn a calibrated frontier policy, measure value per joule, or
+optimize when to stop. User- or Main-Agent-authorized cloud pulses are specified
+as bounded campaigns, but no cost-benefit policy is validated.
+
+\paragraph{Reliability and recovery.}
+All arms eventually succeeded, and Flood recorded no miss, obstacle hit, or
+terminal campaign failure. The study therefore measures ordinary worker
+failure accounting but not recovery after a wrong future prediction. A real
+deployment must quantify stale-branch rejection, recovery latency after misses,
+checkpoint corruption, cancellation races, provider interruption, and
+uncertain side effects.
+
+\paragraph{Safety and user studies.}
+The rollback-capable containers and action registry constrain the reported
+experiment, not an everyday computer. V1 does not evaluate prompt injection,
+credential compromise, privacy leakage, malicious local files, multi-user
+isolation, or whether users understand and prefer the authority controls. It
+also does not permit speculative external publication, messaging, purchase,
+deployment, or trusted-memory writes. Those omissions are deployment blockers,
+not properties inferred from the sandbox.

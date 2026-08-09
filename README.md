@@ -4,8 +4,8 @@ This repository accompanies the preprint **“Flood: Harness-Multiplied
 Executable Futures Before Task Reveal.”** It contains the public-safe data and
 standard-library Python needed to recompute the paper's reported results.
 
-[Read the preprint PDF](paper/flood_v1_preprint.pdf) ·
-[Download the arXiv source bundle](paper/flood-v1-arxiv-source.tar.gz)
+[Read the preprint PDF](paper/Flood_Preprint.pdf) ·
+[Download the arXiv source bundle](paper/Flood_arXiv_Source.tar.gz)
 
 The short version: Flood moves a large, Harness-managed population of logical
 workers before task reveal. The reported experiment used 64 logical workers per

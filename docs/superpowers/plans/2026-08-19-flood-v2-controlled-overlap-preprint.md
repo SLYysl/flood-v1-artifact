@@ -239,7 +239,7 @@ Run: `python3 scripts/validate_public_release.py`
 
 Expected after Task 6 updates the validator: a full pass. At this task, run an interim recursive search for absolute home paths, raw identifier field names, credential shapes, and active-checkout names; expect no matches.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add artifact/shifted_overlap_v1_1
@@ -253,7 +253,7 @@ git commit -m "data: add sanitized controlled-overlap evidence"
 - Create: `tests/test_shifted_reproduction.py`
 - Create: `protocol/shifted_overlap_v1_1.md`
 
-- [ ] **Step 1: Write failing regression tests**
+- [x] **Step 1: Write failing regression tests**
 
 Tests call `reproduce()` and assert exact outputs:
 
@@ -290,13 +290,13 @@ def test_all_preregistered_numeric_rules_pass(self):
     self.assertTrue(results["all_useful_hits_receipt_bound"])
 ```
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run: `python3 -m unittest tests.test_shifted_reproduction -v`
 
 Expected: import failure because `scripts.reproduce_shifted` does not exist.
 
-- [ ] **Step 3: Implement exact estimands and rules**
+- [x] **Step 3: Implement exact estimands and rules**
 
 Implement:
 
@@ -322,7 +322,7 @@ def reproduce() -> dict[str, object]:
 
 Require the exact 144-key matrix, canonical condition/seed/position order, exact 100/50/0 origin pattern, three arm outcomes per row, no duplicate rows, no missing data, and no outlier path. Derive the six rules mechanically in manifest order. Count every evidence-valid record; do not drop final failures. Derive physical compute by charging shared T0 once per seed, and derive full-charge compute by charging it once per condition.
 
-- [ ] **Step 4: Add CLI lock comparison**
+- [x] **Step 4: Add CLI lock comparison**
 
 Support:
 
@@ -333,11 +333,11 @@ python3 scripts/reproduce_shifted.py --check
 
 `--check` compares the recomputed object byte-semantically with `reported_results.json` and prints `PASS: shifted-overlap locked report matches recomputation`.
 
-- [ ] **Step 5: Write the public protocol**
+- [x] **Step 5: Write the public protocol**
 
 Document the 3 seeds, 16 positions, Latin-square condition order, 100/50/0 origin construction, three arms, receipt admission, `U(c)`, `A(c)`, `N`, seven preregistered requirements, ordinary-rejection policy, integrity-abort policy, physical/full-charge compute, exact evidence identities, and the analysis-only reproduction boundary. State that the public artifact cannot rerun private provider execution.
 
-- [ ] **Step 6: Run v1 and v2 reproduction tests**
+- [x] **Step 6: Run v1 and v2 reproduction tests**
 
 Run: `python3 -m unittest tests.test_reproduction tests.test_shifted_reproduction -v`
 

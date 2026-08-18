@@ -1,6 +1,6 @@
 # Flood v2 Controlled-Overlap Preprint and Public Release Design
 
-> Status: revised after methodology review; awaiting final user approval
+> Status: user-approved; implementation in progress
 >
 > Date: 2026-08-19
 >

@@ -1,19 +1,19 @@
 # CURRENT_STATE — Flood v2 Controlled-Overlap Preprint
-> 更新时间: 2026-08-19 01:32 | 线程: methodology review of the paper design
+> 更新时间: 2026-08-19 01:42 | 线程: implementing the approved paper design
 
 ## 目标
 - Publish a narrow, reviewer-readable Flood controlled-overlap preprint and public-safe artifact.
 
 ## 已做
 - Zenodo integration is enabled for the GitHub repository.
-- The design now separates preregistered rules from observed outcomes.
-- Useful hit, Flood-minus-Cold step advantage, and outside negative transfer are defined exactly.
-- The three arm comparisons and research/distribution completion states are explicit.
+- The methodology-tightened design is user-approved.
+- The implementation plan is written and the v1 baseline passes 3 tests plus public-safety validation.
+- Paper configuration, claim boundary, and release boundary are frozen.
 
 ## 未做 / 下一步
-- Obtain final user approval of the revised design.
-- Write the implementation plan, build the public-safe artifact, and draft the paper.
-- Run review and release checks before any public release.
+- Build and independently reproduce the sanitized shifted-overlap artifact.
+- Rewrite and compile the 10--12 page paper from released data.
+- Run citation, methodology, adversarial, safety, and source-bundle checks.
 
 ## 关键约束 / 红线
 - Keep the active Flood/C3 work isolated and read-only from paper work.

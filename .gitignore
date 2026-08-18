@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 output/*
 !output/.gitkeep
+paper/source/*.aux
+paper/source/*.bbl
+paper/source/*.blg
+paper/source/*.log
+paper/source/*.out
+paper/source/*.synctex.gz

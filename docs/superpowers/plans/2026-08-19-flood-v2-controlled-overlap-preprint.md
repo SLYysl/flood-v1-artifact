@@ -600,7 +600,7 @@ rg -n "dose.?response|scaling relationship|knows the future|predicts future task
 
 Expected: citation and reproduction checks pass; forbidden-claim search returns no manuscript matches.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add paper/source paper/claim_evidence_ledger.csv
@@ -617,17 +617,17 @@ git commit -m "docs: rewrite Flood around controlled overlap"
 - Create: `paper/Flood_v2_arXiv_Source.tar.gz`
 - Modify: `paper/SHA256SUMS`
 
-- [ ] **Step 1: Write failing release-builder tests**
+- [x] **Step 1: Write failing release-builder tests**
 
 Tests require the source bundle to contain `main.tex`, all referenced local `.tex`/`.bib` inputs, and no absolute, parent-traversal, `.DS_Store`, temporary, review, or private artifact files. They require the PDF and bundle names to match the spec and every SHA-256 line to verify.
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run: `python3 -m unittest tests.test_v2_release -v`
 
 Expected: failure because v2 release assets and builder do not exist.
 
-- [ ] **Step 3: Implement deterministic build and package logic**
+- [x] **Step 3: Implement deterministic build and package logic**
 
 The builder:
 
@@ -640,7 +640,7 @@ The builder:
 
 `main.tex` emits `\typeout{FLOOD_MAIN_TEXT_END_PAGE=\thepage}` immediately after Limitations and Discussion and before statements, references, and appendices.
 
-- [ ] **Step 4: Build from a clean output directory**
+- [x] **Step 4: Build from a clean output directory**
 
 Run from `paper/source`:
 
@@ -652,7 +652,7 @@ Then run: `python3 scripts/build_v2_release.py --check`
 
 Expected: PDF builds, main-text page gate reports 10--12, source bundle rebuilds byte-identically, and SHA-256 validation passes.
 
-- [ ] **Step 5: Run all release tests**
+- [x] **Step 5: Run all release tests**
 
 Run:
 

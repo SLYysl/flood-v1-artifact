@@ -1,0 +1,113 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Results}
+\label{sec:results}
+
+The sealed controlled-overlap study produced a descriptive pattern in one
+frozen synthetic family. Useful hits were 48, 24, and 0 as overlap moved from
+100\% to 50\% to 0\%; paired Cold-minus-Flood post-reveal task-step advantages
+were 103, 53, and 0. The source terminal is
+\texttt{DEVELOPMENT\_FLOOD\_CAUSAL\_}\allowbreak
+\texttt{EXPLANATION\_SURVIVES}. We report that
+label as a development-evidence terminal, not as a formal or population claim.
+
+\begin{table}[t]
+  \centering
+  \caption{Primary sealed descriptive totals. Task-step advantage is the
+  condition sum of paired Cold minus Flood post-reveal task steps.}
+  \label{tab:controlled-overlap}
+  \begin{tabular}{rrr}
+    \toprule
+    Overlap & Useful hits $U(c)$ & Task-step advantage $A(c)$ \\
+    \midrule
+    \ControlledOverlapRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\input{generated/shifted_figure}
+
+\subsection{Overlap and useful reuse}
+
+At 100\% overlap, each of the 48 records selected admitted pre-reveal work.
+The hits comprised 41 checkpoints and seven completions. At 50\% overlap, the
+24 records drawn from $T_0$ produced 19 checkpoint hits and five completion
+hits; the 24 outside records produced misses. All 48 records at zero overlap
+missed and used the cold fallback. Thus $U(c)$ followed the constructed origin
+counts exactly in the sealed records.
+
+Each seed repeated the useful-hit totals 16, 8, and 0. Seed-level task-step
+advantages were $(34,18,0)$, $(35,18,0)$, and $(34,17,0)$ in seed order.
+These replications show that no one generator seed created the pooled ordering.
+They do not estimate variation beyond the three frozen seeds.
+
+All seven manifest requirements passed. The zero-overlap useful-hit total was
+zero; both sequences were nonincreasing; both endpoints were strict; the
+outside Cold-success/Flood-failure count was zero; and every useful hit passed
+receipt binding. The experiment evaluates those frozen rules without fitting a
+continuous curve between the three conditions.
+
+\subsection{Arm outcomes and remaining work}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{All arm outcomes after reveal. Each arm-condition cell contains 48
+  paired records. Calls, steps, tokens, and failed probes are integer totals.}
+  \label{tab:arm-outcomes}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Overlap & Arm & Success & Calls & Task steps & Tokens & Failed probes \\
+    \midrule
+    \ShiftedArmOutcomeRows
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Final success remained at 48/48 for each arm in every condition, so the study
+shows no final-success advantage. Flood's post-reveal task steps increased from
+41 to 91 to 144 as reusable receipts disappeared. Cold used 144 steps in each
+condition. The resulting paired differences sum to the 103, 53, and 0 values in
+\cref{tab:controlled-overlap}.
+
+Flood used 41, 43, and 48 post-reveal calls across the conditions. Its
+post-reveal accounted tokens were 33,512, 35,122, and 39,276. Cold used 48 calls
+in each condition and between 39,109 and 39,156 tokens. The zero-overlap Flood
+and Cold task-step and call totals coincide,
+although their token totals differ by 120 because token accounting follows the
+recorded executions rather than a forced byte-identical replay.
+
+OnDemand used 3,072 post-reveal calls and 9,213 task steps in each condition.
+Its token totals ranged from 3,252,319 to 3,254,508, and it recorded 3,071 failed
+probes per condition. This arm shows the reveal-time cost of width-64 broad
+search under the frozen protocol. The study does not use the large
+OnDemand-minus-Flood difference as evidence that Flood dominates modern
+planning or test-time-compute methods.
+
+\subsection{Compute accounting}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Study-wide compute under the two registered accounting conventions.
+  Reserved tokens are reporting-only.}
+  \label{tab:compute}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Convention & Calls & Accounted tokens & Reserved tokens \\
+    \midrule
+    \ShiftedComputeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Physical accounting charged the shared $T_0$ inventory once per seed, yielding
+12,564 calls and 13,224,526 accounted tokens for the study. Full-charge
+accounting assigned that inventory to every condition, yielding 18,708 calls
+and 19,701,942 tokens. The difference is 6,144 calls and 6,477,416 tokens. Both
+figures describe the same execution under different allocation conventions.
+
+Flood does not demonstrate a total-compute advantage. The supported
+interpretation concerns the location of useful work relative to reveal. At
+positive overlap, admitted receipts reduced the task steps left on the
+post-reveal path. At zero overlap, that reduction disappeared while pre-reveal
+execution still consumed resources.

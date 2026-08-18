@@ -1,0 +1,61 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Flood Mechanism}
+\label{sec:mechanism}
+
+Flood separates candidate execution at time $T_0$ from task-specific work at
+time $T_1$. A controller owns the candidate inventory, reveal event, matching
+rule, and authority policy. Workers can execute candidates and return evidence;
+they cannot reveal the hidden task or declare their own outputs reusable.
+
+\input{figures/flood_mechanism}
+
+\paragraph{Pre-reveal candidate execution.}
+For seed $s$, the controller registers a finite candidate set $C_s$ before the
+task is available to the workers. Each candidate receives an isolated root,
+registered action inventory, resource limit, and expected artifact boundary.
+Flood may schedule many logical workers through a smaller number of model
+backends. Logical width therefore denotes independently tracked candidate
+branches, not a claim about simultaneous model copies.
+
+\paragraph{Execution and receipt admission.}
+A worker acts only inside its assigned environment. The environment can report
+a completed candidate, a resumable checkpoint, an observed obstacle, or a
+failure. Flood packages the result as a receipt bound to the candidate identity,
+root state, execution phase, artifact digest, and allowed continuation. The
+controller checks those fields against its registry. A rejected receipt cannot
+enter the inventory. This admission step separates executed state from a model's
+textual assertion about state.
+
+The experiment uses three hit classes. A completion hit needs no task execution
+after reveal. A checkpoint hit resumes through a registered continuation. An
+obstacle hit would expose an environment-confirmed blocking fact. The sealed
+controlled-overlap results contain completion and checkpoint hits, plus misses;
+they contain no obstacle hit. A receipt's presence does not make it useful. The
+revealed task and matching rule determine that status at $T_1$.
+
+\paragraph{Reveal and matching.}
+Let $q$ denote the task revealed at $T_1$, $R_s$ the admitted receipt inventory,
+and $M(r,q)$ the frozen compatibility predicate. The selector may choose
+$r\in R_s$ only when $M(r,q)=1$. Matching uses registered identities and
+environment state rather than a semantic similarity score. The selected receipt
+keeps its $T_0$ provenance, so the analysis cannot relabel a post-reveal action
+as early work.
+
+\paragraph{Useful reuse.}
+The selected completion or checkpoint reduces the work remaining after reveal.
+The experiment counts one useful hit when Flood selects an admitted hit for the
+paired record. It then accounts any registered continuation calls, task steps,
+tokens, and failed probes at $T_1$. Pre-reveal calls remain in the compute
+ledger even when their receipts never match.
+
+\paragraph{Cold fallback.}
+Flood invokes the registered Cold1 route when no admitted receipt matches. The
+fallback starts from the original task state after reveal. It prevents a miss
+from forcing the controller to serve an incompatible branch and gives the
+zero-overlap condition a defined behavior. A successful fallback still counts
+as a Flood final success, while its post-reveal work remains charged to Flood.
+
+The mechanism changes the timing of execution. It does not change the task
+solver inside a branch, infer the hidden task from leakage, or erase unused
+pre-reveal compute. The controlled experiment tests whether the receipt and
+matching path creates useful reuse under known overlap.

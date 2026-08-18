@@ -527,7 +527,7 @@ python3 scripts/check_citations.py
 
 Expected: zero missing, duplicate, unresolved, or orphaned citations and zero unresolved ledger rows.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add paper/source/references.bib paper/citation_audit.md paper/claim_evidence_ledger.csv scripts/check_citations.py tests/test_citations.py
@@ -553,11 +553,11 @@ git commit -m "docs: verify Flood v2 citation corpus"
 - Create: `paper/source/appendices/c_artifact.tex`
 - Delete: obsolete v1-only section and table inputs no longer referenced by `main.tex`
 
-- [ ] **Step 1: Replace the title and abstract**
+- [x] **Step 1: Replace the title and abstract**
 
 Use the frozen working title. The 150--250 word abstract must state the candidate-space assumption, verified receipt mechanism, three controlled overlap conditions, `48/24/0`, `103/53/0`, the zero-overlap boundary, three-seed/synthetic limitation, and no total-compute advantage. It must not say Flood predicts the future.
 
-- [ ] **Step 2: Write the eight-section main text to fixed budgets**
+- [x] **Step 2: Write the eight-section main text to fixed budgets**
 
 Use these approximate word budgets:
 
@@ -574,21 +574,21 @@ Statements                           250
 
 The experimental design includes the exact `U(c)`, `A(c)`, and `N` estimands; pairing; inclusion of failure rows; abort behavior; arm roles; Latin-square condition order; shared-versus-full-charge compute; no-outlier policy; and manifest digest. The results section reports all three arms and includes the exact sentence `Flood does not demonstrate a total-compute advantage.`
 
-- [ ] **Step 3: Keep the inference boundary identical across prominent surfaces**
+- [x] **Step 3: Keep the inference boundary identical across prominent surfaces**
 
 The title, abstract, final Introduction paragraph, first Results paragraph, Discussion synthesis, and Conclusion sentence must all describe a sealed descriptive pattern in a frozen synthetic family. None may use `dose-response`, `law`, `scaling relationship`, `knows the future`, `predicts future tasks`, or a population-level significance claim.
 
-- [ ] **Step 4: Add bounded appendices and mandatory statements**
+- [x] **Step 4: Add bounded appendices and mandatory statements**
 
 Appendix A reports fixed-future v1 as secondary replication only. Appendix B gives the seven preregistered requirements and three per-seed condition orders. Appendix C documents public reproduction without claiming provider-call reproduction.
 
 Statements must include Data and Code Availability, Ethics, CRediT, Funding, Competing Interests, and AI Assistance. The AI statement identifies drafting and code assistance while stating that the author retained responsibility for claims, verification, and release decisions.
 
-- [ ] **Step 5: Run the writing-quality scan**
+- [x] **Step 5: Run the writing-quality scan**
 
 Search and revise throat-clearing, inflated novelty, em-dash overuse, repeated binary contrasts, synonym cycling, and uniform paragraph rhythm. Preserve technical repetition for `pre-reveal`, `post-reveal`, `receipt`, `overlap`, and `task step`.
 
-- [ ] **Step 6: Run citation and value scans**
+- [x] **Step 6: Run citation and value scans**
 
 Run:
 

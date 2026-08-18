@@ -1,0 +1,105 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Limitations and Discussion}
+\label{sec:limitations-discussion}
+
+\subsection{Scope of the evidence}
+
+The task family is synthetic and frozen. Its construction gives the controller
+exact knowledge of the candidate space and lets the experiment set overlap to
+three values. Natural user tasks may have a larger, changing, or poorly
+specified candidate space. Flood may then spend most pre-reveal compute on
+branches that never match. The present study does not estimate that match rate.
+
+Three generator seeds provide replication inside the family. They do not
+support confidence intervals for a broader task population, model population,
+or deployment environment. The exact 48/24/0 and 103/53/0 totals should be read
+as sealed descriptive outcomes. More generator seeds would increase coverage of
+this task generator but would not by themselves establish external validity.
+
+The study uses one public model identifier and one frozen action protocol.
+Provider behavior, model capability, candidate enumeration, and environment
+design can change both receipt quality and wasted work. All arms reached 48/48
+success, which creates a ceiling for the final-success outcome. Harder tasks
+could reveal success differences, fallback failures, or longer continuations
+that this family cannot expose.
+
+\subsection{Baselines and metrics}
+
+Cold1 and OnDemand64 answer defined operational questions. Cold measures the
+targeted work left after reveal; OnDemand moves width-64 broad search to the
+post-reveal side. The experiment does not implement ReAct, Tree of Thoughts,
+Reflexion, adaptive test-time allocation, or another strong planner as a direct
+baseline. Those systems could reduce post-reveal work without performing the
+same candidate inventory. A future comparison should give each method a clear
+budget and preserve its native control policy.
+
+Task steps form the primary work measure because the protocol accounts them as
+integer environment transitions. Provider calls and tokens appear beside them.
+The controlled-overlap snapshot does not include a latency endpoint, energy,
+monetary cost, or user-perceived delay. Physical and full-charge accounting
+expose the shared $T_0$ assumption, but neither convention converts task-step
+readiness into total efficiency.
+
+Flood does not demonstrate a total-compute advantage. Its usefulness depends on
+overlap, the cost of candidate execution, and the value of moving work before
+reveal. An operator would need a policy that weighs those quantities before
+starting a candidate sweep. This paper freezes the sweep instead of optimizing
+that policy.
+
+\subsection{Verification and release limits}
+
+The receipt contract checks identity, artifacts, and registered continuation
+inside the private Harness. The public release contains only allowlisted
+observations, seed summaries, frozen rules, compute ledgers, and cryptographic
+identities. A reader can recompute every table and decision requirement. The
+release cannot issue the original provider calls or recreate private generated
+environments. Analysis reproduction and provider-execution reproduction remain
+separate claims.
+
+The source reports replay, disjointness, permission, redaction, and cleanup
+validity. These checks do not constitute a security proof. The study does not
+evaluate prompt injection, hostile tools, cross-user isolation, credential
+theft, or an always-on deployment. It also excludes FOG retrieval, long-lived
+memory, and unsealed follow-on experiments. Their behavior cannot strengthen
+the evidence reported here.
+
+\subsection{Interpretation}
+
+Our synthesis is a sealed descriptive pattern in one frozen synthetic family.
+Controlled overlap changed the number of receipts eligible for reuse, and
+post-reveal task-step advantage disappeared with those receipts at zero overlap.
+This supports a bounded mechanism interpretation: verified pre-reveal execution
+can move task work across reveal when a compatible candidate exists. It does
+not show that Flood improves a solver's reasoning or succeeds on an unknown
+task distribution.
+
+The zero-overlap endpoint carries two distinct observations. First, no useful
+hit and no task-step advantage remained, which marks the reuse boundary.
+Second, the registered fallback preserved final success for these records. The
+second observation does not make speculation harmless because the study still
+charged pre-reveal compute. Keeping those points separate prevents the fallback
+result from becoming a broad safety claim.
+
+The 50\% condition offers a partial-overlap check rather than a fitted curve.
+Each seed contributed eight inside and eight outside positions, producing eight
+useful hits per seed. The step totals differed by one across seeds because hit
+type and continuation work varied. The study reports this ordering without
+extrapolating between or beyond the three conditions.
+
+\subsection{Next experiments}
+
+A stronger test would freeze a candidate-construction policy on natural tasks,
+measure its overlap before outcome analysis, and compare Flood with adaptive
+planning and test-time-compute baselines under declared call and token budgets.
+It should add independent task families, more seeds, hard final-success cases,
+latency measurement, and a compute-aware decision rule for starting $T_0$
+execution. A public end-to-end runner would close the current provider-execution
+gap if environment and provider licensing permit release.
+
+\subsection{Conclusion}
+
+Flood supplies a receipt-bound method for carrying executed environment state
+across task reveal. In this sealed descriptive study of one frozen synthetic
+family, useful reuse and reduced post-reveal task work appeared at positive
+overlap and disappeared at zero overlap; that bounded result is the paper's
+conclusion.

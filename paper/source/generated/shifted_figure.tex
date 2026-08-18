@@ -6,7 +6,8 @@
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
       \draw[->] (0.15,0) -- (4.25,0) node[right] {overlap};
-      \draw[->] (0.15,0) -- (0.15,3.15) node[above,align=center] {useful\\hits};
+      \draw[->] (0.15,0) -- (0.15,3.05);
+      \node[rotate=90,align=center] at (-0.18,1.52) {useful\\hits};
       \filldraw[fill=OIblue!55,draw=OIblue,pattern=north east lines,pattern color=OIblue] (0.3,0) rectangle (1.2,2.640);
 \node[font=\bfseries] at (0.80,2.820) {48};
 \filldraw[fill=OIblue!55,draw=OIblue,pattern=north east lines,pattern color=OIblue] (1.6,0) rectangle (2.5,1.320);
@@ -16,14 +17,15 @@
       \node[below] at (0.80,0) {100\%};
 \node[below] at (2.05,0) {50\%};
 \node[below] at (3.30,0) {0\%};
-      \node[font=\bfseries] at (2.2,3.45) {(a) Pre-reveal useful hits};
+      \node[font=\bfseries] at (2.2,3.25) {(a) Pre-reveal useful hits};
     \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.47\textwidth}
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
       \draw[->] (0.15,0) -- (4.25,0) node[right] {overlap};
-      \draw[->] (0.15,0) -- (0.15,3.15) node[above,align=center] {task-step\\advantage};
+      \draw[->] (0.15,0) -- (0.15,3.05);
+      \node[rotate=90,align=center] at (-0.18,1.52) {task-step\\advantage};
       \filldraw[fill=OIorange!55,draw=OIorange,pattern=crosshatch dots,pattern color=OIorange] (0.3,0) rectangle (1.2,2.678);
 \node[font=\bfseries] at (0.80,2.858) {103};
 \filldraw[fill=OIorange!55,draw=OIorange,pattern=crosshatch dots,pattern color=OIorange] (1.6,0) rectangle (2.5,1.378);
@@ -33,7 +35,7 @@
       \node[below] at (0.80,0) {100\%};
 \node[below] at (2.05,0) {50\%};
 \node[below] at (3.30,0) {0\%};
-      \node[font=\bfseries] at (2.2,3.45) {(b) Cold minus Flood};
+      \node[font=\bfseries] at (2.2,3.25) {(b) Cold minus Flood};
     \end{tikzpicture}
   \end{minipage}
   \caption{Sealed descriptive totals; no continuous fit is inferred. Fill

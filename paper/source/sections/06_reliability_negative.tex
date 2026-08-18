@@ -1,0 +1,74 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Ablations, Reliability, and Negative Results}
+\label{sec:reliability-negative}
+
+\subsection{Overlap as the mechanism ablation}
+
+The three conditions ablate reuse opportunity while preserving the registered
+task family and arm procedures. The 50\% condition places eight of 16 positions
+per seed inside the pre-reveal space. Flood used 24 receipts and missed on the
+other 24 records. At zero overlap, it used no receipt and reproduced Cold's 144
+post-reveal task steps. These endpoints locate the observed task-step reduction
+in receipt reuse rather than in a condition-independent change to the solver.
+
+The ablation also exposes the boundary cost. Flood performed the shared
+pre-reveal execution even when all revealed tasks came from outside the
+candidate space. The cold fallback preserved final success in these records,
+but it did not recover the resources spent before reveal. A deployment policy
+would need a separate decision about when candidate execution merits that cost.
+
+\subsection{Receipt, replay, and separation checks}
+
+The sealed aggregate records valid receipt binding for all useful hits. It also
+records successful replay, disjointness, permission, redaction, and cleanup
+checks. The per-observation public data preserve task origin, hit class, final
+success, and post-reveal work counts. They omit receipt payloads and world
+identifiers, so the public reproducer checks the sanitized analysis matrix and
+its cryptographic binding rather than reconstructing private environments.
+
+The arm boundary matters for interpretation. Flood receives only admitted
+$T_0$ state. OnDemand and Cold start from the original state after reveal.
+Condition rows retain their Latin-square execution indices, allowing the public
+reproducer to reject a reordered or incomplete matrix. It also rejects a
+duplicate key, an invalid 100/50/0 origin pattern, or a seed summary that
+disagrees with observation-level arm totals.
+
+\subsection{Ordinary rejections and integrity aborts}
+
+The study preserved four evidence-complete model-output rejections. Seed 1
+recorded an invalid finish reason in the zero-overlap OnDemand arm. Seed 3
+recorded a Flood proposal-index mismatch during $T_0$, an OnDemand
+effect-proposal binding failure at 100\% overlap, and an OnDemand extra-field
+failure at 50\% overlap. The registered ordinary-rejection rule continued the
+study and charged the failed probes. None of these records disappeared from the
+arm totals.
+
+The integrity rule is stricter. Missing required evidence, identity uncertainty,
+or a malformed experiment matrix aborts the statistic. The protocol does not
+replace the affected record, borrow from another condition, or impute a value.
+This distinction lets model output fail inside an evidence-valid run while
+preventing uncertain provenance from entering a reported estimand.
+
+\subsection{Negative and mixed findings}
+
+The arms tied on final success in all nine arm-condition cells. The experiment
+therefore gives no evidence that Flood solves more tasks. It found no obstacle
+hit, so the receipt results cover completions and resumable checkpoints only.
+The outside-negative-transfer diagnostic was zero, but \cref{eq:negative-transfer}
+captures one failure pattern. It does not test degraded latency, excess compute,
+or subtle changes among successful outputs.
+
+The OnDemand arm consumed more post-reveal calls and task steps than the other
+arms. That comparison reflects the frozen width-64 search procedure; it does not
+stand in for adaptive sampling, a planner, or a reflector. Cold provides the
+headline task-step baseline without compute matching. The design therefore
+answers a temporal work-shifting question and leaves algorithmic superiority
+unresolved.
+
+The earlier fixed-future study supplies a secondary width ablation. Immutable
+prefixes of 8, 16, 32, and 64 workers produced 23, 38, 48, and 48 useful hits;
+counterfactual post-reveal task steps were 103, 67, 40, and 40. Width 64 added
+no useful hit beyond width 32 in that generator family. This saturation result
+argues against treating logical width as an unbounded benefit. Appendix
+\ref{app:fixed-future} reports the fixed-future study separately from the
+controlled-overlap evidence.

@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Secondary Fixed-Future Replication}
+\label{app:fixed-future}
+
+The earlier v1 study used a fixed candidate future space rather than the
+controlled 100/50/0 intervention. We treat it as secondary replication because
+all 48 revealed records belonged to the pre-reveal inventory. Its
+preregistration-manifest SHA-256 is
+\begin{center}
+\small\texttt{0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e}.
+\end{center}
+Its aggregate-report SHA-256 is
+\begin{center}
+\small\texttt{8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc}.
+\end{center}
+
+All three arms completed 48/48 records. Flood used 40 post-reveal calls and 40
+task steps, Cold used 48 calls and 144 steps, and OnDemand used 3,072 calls and
+9,213 steps. Flood's 48 useful hits comprised eight completions and 40
+checkpoints. The pooled Cold-minus-Flood task-step difference was 104. These
+values agree with the positive-overlap work-shifting interpretation, but the
+fixed design cannot test whether the effect disappears outside its candidate
+space.
+
+Immutable width prefixes of 8, 16, 32, and 64 workers yielded 23, 38, 48, and
+48 useful hits. Their counterfactual post-reveal task steps were 103, 67, 40,
+and 40. The last two prefixes tied in this family. Run
+\texttt{python3 scripts/reproduce.py --check} from the public repository to
+recompute the fixed-future report.

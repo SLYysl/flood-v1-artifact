@@ -152,20 +152,22 @@ def _figure_tex(results: Dict[str, Any]) -> str:
     \\centering
     \\begin{{tikzpicture}}[x=1cm,y=1cm]
       \\draw[->] (0.15,0) -- (4.25,0) node[right] {{overlap}};
-      \\draw[->] (0.15,0) -- (0.15,3.15) node[above,align=center] {{useful\\\\hits}};
+      \\draw[->] (0.15,0) -- (0.15,3.05);
+      \\node[rotate=90,align=center] at (-0.18,1.52) {{useful\\\\hits}};
       {useful_bars}
       {xlabels}
-      \\node[font=\\bfseries] at (2.2,3.45) {{(a) Pre-reveal useful hits}};
+      \\node[font=\\bfseries] at (2.2,3.25) {{(a) Pre-reveal useful hits}};
     \\end{{tikzpicture}}
   \\end{{minipage}}\\hfill
   \\begin{{minipage}}[t]{{0.47\\textwidth}}
     \\centering
     \\begin{{tikzpicture}}[x=1cm,y=1cm]
       \\draw[->] (0.15,0) -- (4.25,0) node[right] {{overlap}};
-      \\draw[->] (0.15,0) -- (0.15,3.15) node[above,align=center] {{task-step\\\\advantage}};
+      \\draw[->] (0.15,0) -- (0.15,3.05);
+      \\node[rotate=90,align=center] at (-0.18,1.52) {{task-step\\\\advantage}};
       {advantage_bars}
       {xlabels}
-      \\node[font=\\bfseries] at (2.2,3.45) {{(b) Cold minus Flood}};
+      \\node[font=\\bfseries] at (2.2,3.25) {{(b) Cold minus Flood}};
     \\end{{tikzpicture}}
   \\end{{minipage}}
   \\caption{{Sealed descriptive totals; no continuous fit is inferred. Fill

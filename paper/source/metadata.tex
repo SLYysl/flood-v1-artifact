@@ -1,4 +1,5 @@
-\newcommand{\papertitle}{Flood: Harness-Multiplied Executable Futures Before Task Reveal}
+% SPDX-License-Identifier: CC-BY-4.0
+\newcommand{\papertitle}{Flood: Shifting Verified Work Before Task Reveal Under Controlled Overlap}
 
 \title{\papertitle}
 \author{ShiLin Yin\\
@@ -7,24 +8,23 @@ Independent Researcher\\
 \date{August 2026}
 
 \newcommand{\paperabstract}{%
-Most language agents begin computation only after a task is specified. Flood
-instead studies whether a deterministic Harness can move bounded executable
-work across that reveal boundary. The Harness turns one or a few models that
-need not implement native subagents into a large population of isolated
-logical workers. Each worker explores a candidate future in a rollback-capable
-environment and can leave an environment-verified completion, checkpoint, or
-obstacle for later selection. This manuscript defines the continuously
-re-anchored executable-future frontier, separates ambient local exploration
-from user-authorized cloud pulses, and evaluates one finite frontier cycle with
-a deterministic candidate inventory designed over a preregistered generated
-future family. Across three seeds
-and 48 worlds per condition, all three tested conditions completed every
-revealed task. Flood shifted the 64-wide search before reveal and required 40
-post-reveal model calls and 40 task steps, compared with 48 calls and 144 steps
-for a reactive single route and 3,072 calls and 9,213 steps for the same
-request-time breadth. These gains are readiness gains rather than total-compute
-savings: Flood used 3,112 total calls. Width-prefix analysis reached 48/48
-useful hits at widths 32 and 64 in this fixed generator family. The result is
-development evidence, not formal or shifted-distribution evidence, and does
-not yet validate an unobtrusive always-on local deployment.%
+An agent can execute candidate work before a task reveal only when it has a
+candidate space from which to choose. We study whether Flood can turn such
+pre-reveal execution into useful post-reveal work. Flood runs candidate
+branches in isolated environments, admits execution receipts after verification,
+and matches admitted receipts to a revealed task; an unmatched task uses a cold
+fallback. A frozen synthetic task family controls the overlap between the
+pre-reveal candidate space and revealed tasks at 100\%, 50\%, and 0\%. Across
+three generator seeds and 48 paired records per condition, Flood produced
+48, 24, and 0 useful hits. The corresponding paired Cold-minus-Flood sums in
+post-reveal task steps were 103, 53, and 0. All three arms completed all 48
+records in each condition. The zero-overlap condition therefore marks a
+mechanism boundary: useful reuse and post-reveal task-step advantage disappeared
+when the candidate space contained none of the revealed tasks. Physical
+accounting charged 12,564 model calls and 13,224,526 accounted tokens across the
+study; full-charge accounting yielded 18,708 calls and 19,701,942 tokens. Flood
+does not demonstrate a total-compute advantage. These sealed descriptive totals
+come from one frozen synthetic family with three seeds. They support a bounded
+work-shifting interpretation and provide neither population-level inference nor
+evidence of general agent effectiveness.%
 }

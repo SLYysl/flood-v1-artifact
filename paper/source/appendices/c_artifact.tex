@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Public Artifact and Reproduction}
+\label{app:artifact}
+
+The controlled-overlap artifact contains six files under
+\texttt{artifact/shifted\_overlap\_v1\_1/}: a public evidence identity, 144
+observation rows, nine seed-condition summaries, the public preregistration,
+the locked reported result, and a SHA-256 manifest. The observation export
+contains no world ID, request ID, source path, prompt, raw receipt, completion
+time, or provider payload.
+
+The standard-library analysis command is:
+
+\begin{verbatim}
+python3 scripts/reproduce_shifted.py --check
+\end{verbatim}
+
+It checks the exact condition-seed-position matrix, overlap-origin pattern,
+Latin-square execution indices, arm summaries, decision requirements, and both
+compute conventions. It then compares the recomputed object with the locked
+report. The figure command
+
+\begin{verbatim}
+python3 scripts/build_shifted_figures.py --check
+\end{verbatim}
+
+recomputes the numeric macros, tables, and primary figure from the same public
+analysis. The complete offline checks are:
+
+\begin{verbatim}
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_public_release.py
+\end{verbatim}
+
+This workflow reproduces the released analysis. It cannot rerun private
+provider execution because the release omits provider traffic, private Harness
+source, and generated environment fixtures. The evidence identity records the
+aggregate, cohort, preregistration, implementation, statistics, and per-seed
+digests needed to bind the sanitized artifact to the sealed study.

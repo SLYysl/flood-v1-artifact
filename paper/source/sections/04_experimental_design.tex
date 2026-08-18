@@ -1,0 +1,168 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Experimental Design}
+\label{sec:experimental-design}
+
+\subsection{Frozen question and evidence identity}
+
+The experiment asks whether verified candidate execution before reveal reduces
+work remaining after reveal, and whether that reduction disappears as overlap
+with the candidate space reaches zero. The preregistration manifest was frozen
+before execution. Its SHA-256 is
+\begin{center}
+\small\texttt{98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78}.
+\end{center}
+The sealed aggregate report binds that digest. Its SHA-256 is
+\begin{center}
+\small\texttt{070f3344c4c6b46101c67678f6ee5e1cc941b8310d38fc6e82efb93c3491aaa8}.
+\end{center}
+The implementation commit is
+\texttt{6483dadb297bcadb2422fe268987b0d50df1cc1c}. The source labels the study
+\devEvidence{} and records \texttt{formal\_evidence=false}.
+
+The manifest froze decision requirements, condition order, generator seeds,
+call limits, missing-data behavior, and the absence of outlier removal. The
+numeric sequences reported in \cref{sec:results} are observations. They were
+not written into the hypotheses after execution.
+
+\subsection{Synthetic task family and overlap intervention}
+
+Three frozen generator seeds each instantiate 16 paired positions. Each seed
+and position appears under three conditions, producing 48 records per condition
+and 144 records in total. A record contains the same paired arm outcomes used
+for all estimands. The seeds fix generated instances; they do not represent a
+random sample from a natural task population.
+
+The intervention controls whether a revealed task originates inside the
+candidate execution space registered at $T_0$:
+
+\begin{itemize}
+  \item \texttt{overlap\_100}: all 16 positions per seed originate in $T_0$;
+  \item \texttt{overlap\_50}: the eight even positions originate in $T_0$ and
+        the eight odd positions originate outside it;
+  \item \texttt{overlap\_0}: all 16 positions per seed originate outside $T_0$.
+\end{itemize}
+
+The three seeds use the condition orders $(100,50,0)$, $(50,0,100)$, and
+$(0,100,50)$. This Latin square balances first, second, and third execution
+positions across conditions. The public rows preserve each original execution
+index. The protocol allows no replacement, borrowing, retry, or resume.
+
+\subsection{Arms and causal roles}
+
+\paragraph{Flood64.}
+Flood executes a width-64 candidate inventory before reveal. A revealed task
+can select a verified completion or checkpoint from that inventory. A miss
+takes the Cold1 fallback. The overlap intervention within this arm addresses the
+primary mechanism question.
+
+\paragraph{Cold1.}
+Cold begins one targeted route from the original state after reveal. It defines
+the post-reveal task-step scale in the headline advantage. Cold is a practical
+fallback baseline and is not compute-matched to Flood.
+
+\paragraph{OnDemand64.}
+OnDemand begins width-64 broad execution from the original state after reveal.
+Its comparison with Flood asks what changes when broad execution moves across
+the reveal boundary under the protocol's nominal width and call budget.
+OnDemand does not enter the headline Cold-minus-Flood estimator. Its comparison
+with Cold describes the cost of broad reveal-time search.
+
+The paper reports all three arms. Cold isolates remaining targeted work, while
+OnDemand supplies a timing reference for breadth. Neither arm stands in for the
+planning, reflection, or adaptive test-time-compute systems reviewed in
+\cref{sec:related-work}.
+
+\subsection{Estimands}
+
+Let $c$ index overlap condition, $s$ the three seeds, and $p$ the 16 paired
+positions. Let $H(c,s,p)$ denote the Flood hit class. The useful-hit indicator
+and condition total are
+
+\begin{equation}
+u(c,s,p)=\mathbf{1}[H(c,s,p)\neq\mathrm{MISS}],\qquad
+U(c)=\sum_s\sum_p u(c,s,p).
+\label{eq:useful-hits}
+\end{equation}
+
+A counted hit must name an admitted pre-reveal receipt. Let
+$S_a(c,s,p)$ denote post-reveal task steps for arm $a$. We define
+
+\begin{equation}
+A(c)=\sum_s\sum_p
+\left[S_{\mathrm{Cold}}(c,s,p)-S_{\mathrm{Flood}}(c,s,p)\right].
+\label{eq:step-advantage}
+\end{equation}
+
+The subtraction pairs records by condition, seed, and position. Positive values
+mean that Flood left fewer task steps after reveal. $A(c)$ is an integer sum.
+It does not measure provider-call, token, latency, or total-compute savings.
+
+The outside-negative-transfer diagnostic counts one specific failure mode:
+
+\begin{equation}
+N=\sum_c\sum_s\sum_p \mathbf{1}[O(c,s,p)=\mathrm{OUTSIDE}
+\land Y_{\mathrm{Cold}}=1 \land Y_{\mathrm{Flood}}=0],
+\label{eq:negative-transfer}
+\end{equation}
+
+where $O$ is task origin and $Y_a$ is final success. $N=0$ excludes observed
+Cold-success/Flood-failure pairs on outside records under this protocol. It
+does not cover compute overhead or other forms of negative transfer.
+
+Secondary descriptive outcomes include each arm's final successes,
+post-reveal calls, task steps, accounted tokens, and failed probes. The study
+does not use a latency endpoint in the controlled-overlap analysis.
+
+\subsection{Frozen decision requirements}
+
+The manifest names seven requirements:
+
+\begin{enumerate}
+  \item $U(0)=0$;
+  \item $U(100)\geq U(50)\geq U(0)$;
+  \item $U(100)>U(0)$;
+  \item $A(100)\geq A(50)\geq A(0)$;
+  \item $A(100)>A(0)$;
+  \item $N=0$;
+  \item each useful hit is receipt bound.
+\end{enumerate}
+
+These are deterministic checks on the sealed records. With three generator
+seeds, we report totals and per-seed replication without confidence intervals
+or population-level significance tests.
+
+\subsection{Inclusion, rejection, and integrity rules}
+
+Every evidence-valid paired record enters \cref{eq:useful-hits,eq:step-advantage,eq:negative-transfer}.
+Final failures remain in the sums. The protocol applies no outlier filter. An
+evidence-complete model-output rejection continues as an ordinary negative
+outcome. Missing required evidence, an identity mismatch, or any other
+integrity uncertainty aborts the statistic instead of triggering imputation.
+
+The source reports valid replay, disjointness, permissions, redaction, and
+cleanup checks. OnDemand cannot inspect Flood receipts, and Cold begins from the
+original state. The sanitized release omits environment identifiers, prompts,
+raw receipts, and provider payloads; cryptographic provenance binds it to the
+sealed aggregate.
+
+\subsection{Compute conventions}
+
+Each seed registers 1,024 shared $T_0$ calls. Each condition begins with 1,040
+$T_1$ calls and allows at most 32 optional $T_1$ calls. Let $C_0(s)$ denote one
+seed's shared pre-reveal ledger and $C_1(c,s)$ one condition-seed's post-reveal
+ledger. Physical accounting charges the shared inventory once:
+
+\begin{equation}
+C_{\mathrm{physical}}=\sum_s C_0(s)+\sum_c\sum_s C_1(c,s).
+\end{equation}
+
+Full-charge accounting assigns the shared inventory to every condition:
+
+\begin{equation}
+C_{\mathrm{full}}=\sum_c\sum_s [C_0(s)+C_1(c,s)].
+\end{equation}
+
+Each ledger reports calls, accounted tokens, and reserved tokens. Reserved
+tokens are reporting-only; the protocol has no total-token decision gate. The
+two conventions expose the shared-compute assumption instead of selecting the
+smaller total as the sole cost figure.

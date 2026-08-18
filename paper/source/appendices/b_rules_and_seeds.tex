@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Frozen Rules and Seed Orders}
+\label{app:rules-seeds}
+
+The public preregistration preserves these seven rule identifiers:
+
+\begin{enumerate}
+  \item \texttt{ZERO\_OVERLAP\_USEFUL\_HITS\_ZERO};
+  \item \texttt{USEFUL\_HITS\_NONINCREASING};
+  \item \texttt{USEFUL\_HITS\_ENDPOINT\_STRICT};
+  \item \texttt{STEP\_ADVANTAGE\_NONINCREASING};
+  \item \texttt{STEP\_ADVANTAGE\_ENDPOINT\_STRICT};
+  \item \texttt{OUTSIDE\_NEGATIVE\_TRANSFER\_ZERO};
+  \item \texttt{ALL\_USEFUL\_HITS\_RECEIPT\_BOUND}.
+\end{enumerate}
+
+The seed-condition execution order is:
+
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  Seed & First & Second & Third \\
+  \midrule
+  \texttt{fals\_seed\_01} & 100\% & 50\% & 0\% \\
+  \texttt{fals\_seed\_02} & 50\% & 0\% & 100\% \\
+  \texttt{fals\_seed\_03} & 0\% & 100\% & 50\% \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The manifest registers 16 positions, width 64, 1,024 $T_0$ calls per seed,
+1,040 initial $T_1$ calls per condition, and at most 32 optional $T_1$ calls per
+condition. Retry, replacement, resume, and borrowing counts are zero.

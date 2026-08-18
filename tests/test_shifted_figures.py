@@ -22,6 +22,8 @@ class ShiftedFigureTests(unittest.TestCase):
             self.assertIn("Sealed descriptive totals", figure)
             self.assertIn("useful\\\\hits", figure)
             self.assertIn("task-step\\\\advantage", figure)
+            self.assertEqual(figure.count("rotate=90"), 2)
+            self.assertNotIn("node[above,align=center] {useful", figure)
 
     def test_generated_tex_contains_all_arms_and_compute_conventions(self):
         from scripts.build_shifted_figures import build_outputs

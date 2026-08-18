@@ -1,9 +1,9 @@
+% SPDX-License-Identifier: CC-BY-4.0
 \documentclass[10pt]{article}
 
 \input{preamble}
 \input{metadata}
-\input{tables/main_results}
-\input{tables/evidence_status}
+\input{generated/shifted_results}
 
 \begin{document}
 
@@ -15,16 +15,17 @@
 
 \input{sections/01_introduction}
 \input{sections/02_related_work}
-\input{sections/03_method}
-\input{sections/04_authority_lifecycle}
-\input{sections/05_experimental_design}
-\input{sections/06_results}
-\input{sections/07_ablations_reliability}
-\input{sections/08_failures_boundaries}
-\input{sections/09_limitations}
-\input{sections/10_discussion}
-\input{sections/11_conclusion}
-\input{sections/12_statements}
+\input{sections/03_mechanism}
+\input{sections/04_experimental_design}
+\input{sections/05_results}
+\input{sections/06_reliability_negative}
+\input{sections/07_limitations_discussion}
+\input{sections/08_statements}
+
+\appendix
+\input{appendices/a_fixed_future}
+\input{appendices/b_rules_and_seeds}
+\input{appendices/c_artifact}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

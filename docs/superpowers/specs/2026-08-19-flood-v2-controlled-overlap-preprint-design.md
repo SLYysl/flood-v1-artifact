@@ -1,6 +1,6 @@
 # Flood v2 Controlled-Overlap Preprint and Public Release Design
 
-> Status: user-approved design for written specification review
+> Status: revised after methodology review; awaiting final user approval
 >
 > Date: 2026-08-19
 >
@@ -11,8 +11,9 @@
 Produce a public, reviewer-readable, 10--12 page Flood systems paper whose
 empirical spine is the sealed shifted-overlap study. Publish the paper, an
 arXiv-ready source bundle, and a public-safe reproduction artifact as GitHub
-release `v2.0.0-preprint`. The enabled Zenodo integration will archive that
-release and assign a DOI.
+release `v2.0.0-preprint`. The enabled Zenodo integration is intended to archive
+that release and assign a DOI; external archival is not part of scientific
+validation.
 
 Writing and release work stays in this repository. It must not modify, import,
 symlink, execute, or otherwise depend on the active Flood or FOG development
@@ -22,21 +23,25 @@ worktrees.
 
 The paper makes one empirical claim:
 
-> In a frozen synthetic task family, when revealed tasks overlap a pre-executed
-> future space, Flood converts receipt-bound pre-reveal execution into useful
-> post-reveal work. The measured benefit decreases as overlap decreases and
-> vanishes at zero overlap.
+> In a frozen synthetic task family with a candidate task space available before
+> reveal, Flood converts verified, receipt-bound pre-reveal execution into work
+> that reduces task steps after reveal when revealed tasks match that space.
+> Across the sealed 100%, 50%, and 0% overlap conditions, the measured benefit
+> decreased and reached zero at zero overlap.
 
-The paper describes the observed `100% -> 50% -> 0%` result as a **monotone
-overlap--response pattern**. It does not promote three controlled conditions
-into a general dose--response law.
+The paper describes the observed `100% -> 50% -> 0%` result as a **descriptive
+monotone overlap--response pattern**. It does not extrapolate beyond these three
+controlled conditions.
 
 ### 2.1 Supporting observations
 
 - Useful hits across the three overlap conditions are `48 / 24 / 0`.
 - Flood-minus-Cold post-reveal task-step advantage is `103 / 53 / 0`.
-- The zero-overlap condition records no useful hit and no outside negative
-  transfer under the frozen rules.
+- The zero-overlap condition records no useful hit, which marks the tested
+  mechanism boundary.
+- The separate outside-negative-transfer diagnostic is zero under the frozen
+  fallback and accounting rules. This is not a claim that zero-overlap
+  speculation has no downside: Flood still incurs additional total compute.
 - The earlier fixed-future, three-seed replication provides secondary evidence
   that receipt-bound pre-execution can shift work before reveal when the
   revealed worlds are fully covered.
@@ -55,25 +60,101 @@ The paper does not claim:
 - a strong comparison against modern planning, reflection, or adaptive
   test-time-compute agents that was not run in the sealed experiment.
 
-## 3. Research question and hypotheses
+## 3. Research question, preregistration, and estimands
 
 ### 3.1 Research question
 
-Can verified work executed before task reveal reduce the work remaining after
-reveal, and does that benefit track controlled overlap between the
-pre-executed future space and the revealed-task distribution?
+Given a candidate task space available before reveal, can verified speculative
+execution shift useful work to before reveal, and does that shifted work
+disappear when controlled overlap with revealed tasks disappears?
 
-### 3.2 Frozen hypotheses reported by the paper
+### 3.2 Preregistered decision rules and observed outcomes
 
-- **H1, useful-work dependence:** useful receipt-bound hits decrease
-  monotonically from overlap 100 to 50 to 0.
-- **H2, work-shifting dependence:** Flood's post-reveal task-step advantage over
-  Cold decreases monotonically over the same conditions.
-- **H3, zero-overlap boundary:** at overlap 0, Flood provides no useful hit and
-  no post-reveal task-step advantage under the frozen fallback rules.
+The sealed v1.1 preregistration manifest has SHA-256
+`98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78`.
+It was frozen before execution, and the sealed aggregate report binds its
+`preregistration_manifest_sha256` field to that same digest. Before the sealed
+results existed, the manifest named these seven requirements:
 
-These hypotheses describe the existing preregistered decision rules. The paper
-must not create a new endpoint or retroactively replace the sealed terminal.
+- `ZERO_OVERLAP_USEFUL_HITS_ZERO`;
+- `USEFUL_HITS_NONINCREASING`;
+- `USEFUL_HITS_ENDPOINT_STRICT`;
+- `STEP_ADVANTAGE_NONINCREASING`;
+- `STEP_ADVANTAGE_ENDPOINT_STRICT`;
+- `OUTSIDE_NEGATIVE_TRANSFER_ZERO`;
+- `ALL_USEFUL_HITS_RECEIPT_BOUND`.
+
+The monotonicity requirements were therefore preregistered; they are not
+post-hoc hypotheses inferred from the final table. The sequences `48/24/0` and
+`103/53/0` are observed outcomes. The paper must say that those outcomes
+satisfied the preregistered rules, not describe the numeric sequences themselves
+as preregistered hypotheses. It must not create a new endpoint or retroactively
+replace the sealed terminal.
+
+### 3.3 Exact metric definitions
+
+Let `c` index overlap condition, `s` the three frozen generator seeds, and `p`
+the 16 paired world positions within a seed and condition. Each condition thus
+contains 48 evidence-valid paired records.
+
+For Flood hit class `H(c,s,p)`, define:
+
+```text
+useful_hit(c,s,p) = 1[H(c,s,p) != MISS]
+U(c) = sum_s sum_p useful_hit(c,s,p)
+```
+
+A useful hit is a mechanically matched completion, checkpoint, or obstacle hit
+selected from verified pre-reveal execution receipts. A miss is not useful. The
+separate receipt-binding gate requires every counted useful hit to identify a
+receipt in the sealed pre-reveal inventory.
+
+Let `S_arm(c,s,p)` be the mechanically accounted post-reveal task steps for an
+arm on the same record. Define the primary Flood-minus-Cold step advantage as:
+
+```text
+A(c) = sum_s sum_p [S_Cold(c,s,p) - S_Flood(c,s,p)]
+```
+
+The subtraction is paired by condition, seed, and world position. Positive
+values mean that Flood required fewer post-reveal task steps than Cold. The
+reported `103/53/0` values are the three condition-level integer sums; they are
+not averages and are not provider-call or token savings.
+
+The outside-negative-transfer diagnostic is:
+
+```text
+N = sum_c sum_s sum_p 1[origin(c,s,p) = OUTSIDE
+                         and Cold final_success = 1
+                         and Flood final_success = 0]
+```
+
+`N = 0` means no Cold-success/Flood-failure pair was observed on an outside
+world under the frozen rules. It does not measure compute overhead, latency, or
+every possible form of negative transfer.
+
+Every evidence-valid paired record enters these sums; no outlier is removed. An
+evidence-complete model-output rejection remains an ordinary negative outcome,
+and a failed task record is not silently dropped. Evidence-integrity uncertainty
+aborts the statistic rather than being imputed.
+
+### 3.4 Role of each arm and comparison
+
+- **Overlap intervention within Flood:** asks the primary mechanism question:
+  whether reusable pre-reveal work changes as controlled overlap changes.
+- **Flood64 versus Cold1:** supplies the preregistered `A(c)` scale for remaining
+  post-reveal task work. Cold1 is a practical single-target baseline and is not
+  compute-matched to Flood.
+- **Flood64 versus On-demand64:** asks the timing question under the protocol's
+  matched broad-exploration width and nominal call budget: what changes when
+  broad execution occurs before rather than after reveal? This is a required
+  secondary comparison, but it is not an input to `A(c)` or the six numeric
+  causal decision rules.
+- **On-demand64 versus Cold1:** descriptively exposes the cost and behavior of
+  broad reveal-time search; it does not identify Flood's claimed mechanism.
+
+The main tables report all three arms even though the headline advantage uses
+Cold. No arm may disappear because it is not part of the headline estimator.
 
 ## 4. Paper architecture
 
@@ -105,13 +186,14 @@ must not create a new endpoint or retroactively replace the sealed terminal.
    - Frozen synthetic task family and preregistration identity.
    - Independent variable: overlap at 100%, 50%, and 0%.
    - Conditions: Flood, On-demand, and Cold.
+   - The comparison roles and exact estimands in Sections 3.3--3.4.
    - Three seeds and condition-order handling.
    - Shared versus condition-charged resources.
    - Primary metrics and preregistered rules.
    - Contamination, receipt binding, disjointness, cleanup, and replay checks.
    - A paragraph stating what the experiment cannot establish.
 5. **Results**
-   - Lead with the overlap--response result.
+   - Lead with the descriptive overlap--response result.
    - Report success, post-reveal calls, task steps, and tokens for all arms.
    - Report physical and full-charge compute.
    - State verbatim: `Flood does not demonstrate a total-compute advantage.`
@@ -124,7 +206,10 @@ must not create a new endpoint or retroactively replace the sealed terminal.
      the paper's unit of analysis.
 7. **Limitations and Discussion**
    - Frozen synthetic family.
-   - Three seeds.
+   - Three generator seeds; the 16 paired positions within each seed are not
+     treated as independent replications.
+   - Descriptive interpretation only: no population-level statistical
+     generalization from the three conditions by three seeds.
    - No strong planning/reflection baseline.
    - No demonstrated total-compute advantage.
    - Assumed knowledge of a pre-reveal task distribution.
@@ -157,7 +242,8 @@ The main text uses no more than two figures and two core tables.
 1. **Mechanism figure:** pre-reveal execution -> receipt admission -> reveal ->
    match or Cold fallback.
 2. **Primary results figure:** two aligned panels over overlap 100/50/0:
-   useful hits `48/24/0` and task-step advantage `103/53/0`.
+   useful hits `48/24/0` and task-step advantage `103/53/0`, labeled as sealed
+   descriptive totals rather than an inferred continuous relationship.
 3. **Design table:** arms, timing, information, execution, and accounting
    boundaries.
 4. **Outcome and cost table:** success, post-reveal work, physical compute, and
@@ -279,6 +365,16 @@ release.
 - Revisions receive a final citation/data/claim integrity pass.
 - The user confirms the final PDF, metadata, and public release action.
 
+### 9.4 Completion-state boundary
+
+- **Research-complete** means the manuscript, released analysis artifact, source
+  bundle, and reviews pass Sections 9.1--9.3 at one exact commit.
+- **Distribution-complete** means the verified GitHub release is public and its
+  Zenodo record resolves to the same release.
+- A Zenodo outage cannot revoke research-complete status or invalidate the
+  scientific artifact. It leaves distribution incomplete and must be reported
+  as an infrastructure state.
+
 ## 10. Release sequence
 
 1. Work on `agent/flood-v2-preprint` in the independent public-artifact repo.
@@ -301,12 +397,17 @@ the archived record.
 
 ## 11. Success criteria
 
-The task is complete only when:
+The research artifact is research-complete when:
 
-- the narrow paper and public artifact pass every gate above;
-- the GitHub release is public and identifies its exact commit and assets;
-- the Zenodo DOI resolves to the same release;
+- the narrow paper and public artifact pass the manuscript, artifact, and review
+  gates at one exact commit;
 - the arXiv-ready source bundle compiles independently;
-- the active Flood/C3 worktree remains untouched by paper work;
-- the final report distinguishes public timestamp, Zenodo DOI, and any later
-  arXiv moderation or acceptance state.
+- the active Flood/C3 worktree remains untouched by paper work.
+
+Distribution is complete when:
+
+- the GitHub release is public and identifies its exact commit and assets;
+- the Zenodo DOI resolves to that same release; and
+- the final report distinguishes research-complete status, the GitHub public
+  timestamp, Zenodo archival status, and any later arXiv moderation or
+  acceptance state.

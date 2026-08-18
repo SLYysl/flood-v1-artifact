@@ -737,7 +737,7 @@ git commit -m "review: close Flood v2 publication blockers"
 **Files:**
 - Modify: `CURRENT_STATE.md`
 
-- [ ] **Step 1: Run the complete clean verification**
+- [x] **Step 1: Run the complete clean verification**
 
 Run:
 
@@ -754,15 +754,15 @@ git diff --check
 
 Expected: every command exits zero.
 
-- [ ] **Step 2: Verify release identities**
+- [x] **Step 2: Verify release identities**
 
-Run SHA-256 validation for both paper assets and compare `git rev-parse HEAD` with the commit recorded in review files. Verify the source bundle compiles in a new temporary directory with Tectonic and contains no absolute paths.
+Run SHA-256 validation for both paper assets and compare `git rev-parse HEAD` with the commit recorded in review files. Verify the source bundle compiles in a new temporary directory with Tectonic and contains no absolute paths. The review-record commit follows the frozen content target only by review/control files, so release-path stability is additionally checked with `git diff --quiet <review-target> HEAD -- <three-reviewed-paths>`.
 
-- [ ] **Step 3: Mark research-complete, not distribution-complete**
+- [x] **Step 3: Mark research-complete, not distribution-complete**
 
 Update `CURRENT_STATE.md` with the exact verified commit and remaining gate: user confirmation before merge, tag, GitHub Release, or Zenodo-triggering action.
 
-- [ ] **Step 4: Commit and push**
+- [x] **Step 4: Commit and push**
 
 ```bash
 git add CURRENT_STATE.md
@@ -770,6 +770,6 @@ git commit -m "chore: record Flood v2 research-complete state"
 git push
 ```
 
-- [ ] **Step 5: Stop at the external publication gate**
+- [x] **Step 5: Stop at the external publication gate**
 
 Report the PDF, source bundle, commit, test evidence, unresolved limitations, and proposed release assets. Do not merge, tag, publish a GitHub Release, trigger Zenodo, or submit to arXiv until the user confirms the exact verified package.

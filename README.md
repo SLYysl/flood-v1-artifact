@@ -1,106 +1,133 @@
-# Flood v1 public artifact
+# Flood controlled-overlap preprint and artifact
 
-This repository accompanies the preprint **“Flood: Harness-Multiplied
-Executable Futures Before Task Reveal.”** It contains the public-safe data and
-standard-library Python needed to recompute the paper's reported results.
+This repository accompanies **“Flood: Shifting Verified Work Before Task
+Reveal Under Controlled Overlap,” version 2.0.0-preprint (August 2026)** by
+ShiLin Yin.
 
-[Read the preprint PDF](paper/Flood_Preprint.pdf) ·
-[Download the arXiv source bundle](paper/Flood_arXiv_Source.tar.gz)
+[Read the v2 preprint PDF](paper/Flood_v2_Preprint.pdf) ·
+[Download the v2 arXiv source bundle](paper/Flood_v2_arXiv_Source.tar.gz) ·
+[Read the frozen protocol](protocol/shifted_overlap_v1_1.md)
 
-The short version: Flood moves a large, Harness-managed population of logical
-workers before task reveal. The reported experiment used 64 logical workers per
-generated world. Those workers do not require a model with native subagent
-support: the Harness assigns isolated worker identities, candidate lenses,
-execution environments, and evidence receipts around one or a few model
-backends.
+## Primary claim
 
-## What this release proves—and what it does not
+Given a finite candidate task space before reveal, Flood executes candidate
+branches in isolated environments, admits only verified receipts, and matches
+an admitted receipt after task reveal. An unmatched task uses the same cold
+fallback as the Cold arm.
 
-This artifact independently recomputes the tables, latency summaries,
-width-prefix results, and all 65,536 assignments in each exact sign-flip test
-from sanitized per-world and per-seed records.
+In one frozen synthetic family, overlap between that candidate space and the
+revealed tasks was controlled at 100%, 50%, and 0%. Across three generator
+seeds and 48 paired records per condition, the released data reproduce:
 
-It is **development evidence** for one preregistered, fixed generated future
-family. It is not formal evidence, a production benchmark, or an end-to-end
-cloud rerun package. In particular:
+| Overlap | Useful hits | Cold-minus-Flood post-reveal task-step advantage |
+|---:|---:|---:|
+| 100% | 48 | 103 |
+| 50% | 24 | 53 |
+| 0% | 0 | 0 |
 
-- final success was 48/48 in Flood, Cold, and OnDemand, so the study does not
-  claim a success-rate advantage;
-- Flood reduced post-reveal work but used much more total compute than Cold;
-- zero misses were observed, so recovery after a wrong prediction was not
-  measured;
-- always-on local non-interference, shifted/adversarial futures, automatic
-  cloud-pulse policy, FOG, and DMN are outside this release;
-- raw provider responses, prompts, request identifiers, credentials,
-  host-specific paths, and private infrastructure are intentionally excluded.
+This is a descriptive mechanism result. Useful reuse and post-reveal task-step
+advantage disappeared when the candidate space contained none of the revealed
+tasks. It is not a population-level inference, a general agent-effectiveness
+claim, or evidence that Flood predicts future tasks.
 
-The complete cloud execution cannot be reconstructed from this repository
-alone. The reproducible claim here is narrower: the published aggregate
-results can be recomputed and checked from the released sanitized records.
+## Arm roles and costs
 
-## Reproduce the reported numbers
+- **Flood64 versus Cold1** asks whether verified pre-reveal execution shifts
+  work off the post-reveal path when candidate overlap exists.
+- **OnDemand64 versus Cold1** measures a width-matched post-reveal search
+  strategy; it is a diagnostic comparison, not the primary causal contrast.
+- All three arms completed 48/48 records in every condition, so this study does
+  not show a final-success advantage.
 
-Python 3 is the only requirement. No database, SQL, package install, API key,
-or cloud call is needed.
+Physical accounting charges each shared pre-reveal inventory once per seed:
+12,564 calls and 13,224,526 accounted tokens. Full-charge accounting assigns
+that inventory to every condition: 18,708 calls and 19,701,942 tokens. **Flood
+does not demonstrate a total-compute advantage.** At zero overlap the cold
+fallback preserved success and task steps, but the pre-reveal inventory still
+consumed compute.
+
+## Reproduce and validate
+
+Python 3 is the only analysis requirement. No package install, API key,
+database, or cloud call is needed.
 
 ```bash
-python3 scripts/reproduce.py --check
+python3 scripts/reproduce_shifted.py --check
+python3 scripts/build_shifted_figures.py --check
+python3 scripts/check_citations.py
+python3 scripts/build_v2_release.py --check
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_public_release.py
+shasum -a 256 -c paper/SHA256SUMS
 ```
 
-To print the recomputed report:
+To print the full controlled-overlap report:
 
 ```bash
-python3 scripts/reproduce.py --json
+python3 scripts/reproduce_shifted.py --json
 ```
 
-Expected headline values include:
-
-| Outcome | Flood | Cold | OnDemand |
-|---|---:|---:|---:|
-| Successful worlds | 48/48 | 48/48 | 48/48 |
-| Post-reveal model calls | 40 | 48 | 3,072 |
-| Post-reveal task steps | 40 | 144 | 9,213 |
-| Post-reveal accounted tokens | 32,728 | 39,189 | 3,252,907 |
-| Total attempted calls | 3,112 | 48 | 3,072 |
+The repository reproduces the public analysis from sanitized records. It does
+not reconstruct private provider execution end to end. Raw prompts and model
+responses, request identifiers, credentials, host paths, private fixtures, and
+private Harness source are intentionally excluded.
 
 ## Repository map
 
-- `artifact/per_world_results.csv`: 144 arm-level rows: three seeds × 16
-  positions × three conditions.
-- `artifact/per_seed_summaries.json`: sanitized compute, failure, hit, and
-  width-prefix summaries.
-- `artifact/preregistration_manifest.json`: frozen study configuration and seed
-  commitments.
-- `artifact/reported_results.json`: locked public result expected from
-  recomputation.
-- `artifact/public_manifest.json`: file sizes, SHA-256 digests, and source
-  evidence identities.
-- `scripts/reproduce.py`: independent analysis and exact-test implementation.
-- `scripts/validate_public_release.py`: artifact-integrity and public-safety
-  checks.
-- `protocol/fixed_future_v1.md`: experimental and statistical protocol in
-  plain language.
-- `reference_runner/README.md`: boundary of the released analysis runner.
-- `paper/`: arXiv-ready source and compiled preprint.
+- `artifact/shifted_overlap_v1_1/`: sanitized 144-row observation matrix,
+  three seed summaries, public preregistration, locked report, identities, and
+  file manifest.
+- `scripts/reproduce_shifted.py`: independent standard-library recomputation
+  of estimands, arm totals, decision requirements, and both compute conventions.
+- `paper/claim_evidence_ledger.csv`: claim-to-evidence map.
+- `paper/citation_audit.md`: primary-page verification for all cited work.
+- `paper/Flood_v2_Preprint.pdf`: deterministic compiled manuscript.
+- `paper/Flood_v2_arXiv_Source.tar.gz`: dependency-complete deterministic
+  source bundle.
+- `paper/SHA256SUMS`: hashes for retained v1 and new v2 paper assets.
 
-## Evidence identity
+## Primary evidence identity
 
 - Preregistration SHA-256:
-  `0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e`
+  `98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78`
 - Aggregate report SHA-256:
-  `8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc`
+  `070f3344c4c6b46101c67678f6ee5e1cc941b8310d38fc6e82efb93c3491aaa8`
+- Aggregate evidence identity:
+  `52328b48d3a384267b3e43ac54c63a9278bf169917d002ec53146a4ba85bbd69`
 - Frozen implementation commit:
-  `b90b429a175b60c209823a5470b49711734baf07`
-- Frozen terminal:
-  `DEVELOPMENT_FLOOD_EFFECT_REPLICATION_SUPPORTED`
+  `6483dadb297bcadb2422fe268987b0d50df1cc1c`
+- Frozen terminal: `DEVELOPMENT_FLOOD_CAUSAL_EXPLANATION_SURVIVES`
 - Boundary flags: `formal_evidence=false`, `fog_integration=false`
+
+## Fixed-future v1 secondary replication
+
+The earlier fixed-future artifact remains available and unchanged:
+[v1 PDF](paper/Flood_Preprint.pdf),
+[v1 arXiv source](paper/Flood_arXiv_Source.tar.gz), and
+[`protocol/fixed_future_v1.md`](protocol/fixed_future_v1.md). Its frozen result
+was 48 useful hits and 104 Cold-minus-Flood post-reveal task steps. It is
+secondary evidence because it did not control overlap at 100%, 50%, and 0%.
+
+V1 identity is retained as preregistration SHA-256
+`0090e229779f117a83411e2b6432c91e09ecf7b5091f406c7a2c70116f75ca7e`,
+aggregate report SHA-256
+`8b76be0b5be6d170b8206bfcfe45e889f4b490112573f0dcafb80ff43429eecc`,
+and implementation commit `b90b429a175b60c209823a5470b49711734baf07`.
+
+## Release and license status
+
+The research package is being prepared independently of its distribution
+status. A DOI remains pending until a confirmed GitHub v2 release is ingested
+by Zenodo. That GitHub release is intended to provide the first public
+timestamp for version 2.0.0-preprint; it has not been triggered by the build
+steps in this branch.
+
+The manuscript, public data, protocols, README, release notes, generated
+figures, and review documents are CC BY 4.0. Python scripts, tests, and
+reference code are MIT licensed. See [LICENSE.md](LICENSE.md).
 
 ## Author
 
-ShiLin Yin, Independent Researcher<br>
-Contact: syin31437@gmail.com
+ShiLin Yin, Independent Researcher.
 
-No license is granted in this initial release. Citation metadata is provided in
-`CITATION.cff`.
+Contact: syin31437@gmail.com

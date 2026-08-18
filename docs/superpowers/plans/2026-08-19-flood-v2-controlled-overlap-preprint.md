@@ -463,7 +463,7 @@ python3 scripts/validate_public_release.py
 
 Expected: both commands pass and report both manifests.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add scripts/validate_public_release.py tests/test_public_safety.py LICENSE.md LICENSES .zenodo.json CITATION.cff
@@ -679,19 +679,19 @@ git commit -m "build: add verified Flood v2 preprint assets"
 - Modify: `.zenodo.json`
 - Modify: `CURRENT_STATE.md`
 
-- [ ] **Step 1: Make v2 the README entry point without erasing v1**
+- [x] **Step 1: Make v2 the README entry point without erasing v1**
 
 Lead with the controlled-overlap question and the `48/24/0`, `103/53/0` table. Document `python3 scripts/reproduce_shifted.py --check`, full test discovery, public-safety validation, and v2 paper links. Move fixed-future v1 into a clearly labeled secondary section and preserve its evidence identities.
 
-- [ ] **Step 2: Write release notes and synchronized metadata**
+- [x] **Step 2: Write release notes and synchronized metadata**
 
 Set the same title, author, version `2.0.0-preprint`, release year/month, repository URL, keywords, and license in README, CFF, Zenodo JSON, PDF metadata, and release notes. State that DOI is pending until Zenodo ingestion and that the GitHub release is the first public timestamp.
 
-- [ ] **Step 3: Update checkpoint to review gate**
+- [x] **Step 3: Update checkpoint to review gate**
 
 Record exact latest commit, PDF/source paths, test command exits, and remaining methodology/devil's-advocate reviews. Keep public release pending user confirmation.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add README.md RELEASE_NOTES.md CITATION.cff .zenodo.json CURRENT_STATE.md

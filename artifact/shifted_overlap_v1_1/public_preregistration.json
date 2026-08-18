@@ -1,0 +1,62 @@
+{
+  "arms": [
+    "flood_64",
+    "on_demand_64",
+    "cold_1"
+  ],
+  "borrowing_count": 0,
+  "causal_rule_ids": [
+    "ZERO_OVERLAP_USEFUL_HITS_ZERO",
+    "USEFUL_HITS_NONINCREASING",
+    "USEFUL_HITS_ENDPOINT_STRICT",
+    "STEP_ADVANTAGE_NONINCREASING",
+    "STEP_ADVANTAGE_ENDPOINT_STRICT",
+    "OUTSIDE_NEGATIVE_TRANSFER_ZERO",
+    "ALL_USEFUL_HITS_RECEIPT_BOUND"
+  ],
+  "condition_execution_order": [
+    [
+      "overlap_100",
+      "overlap_50",
+      "overlap_0"
+    ],
+    [
+      "overlap_50",
+      "overlap_0",
+      "overlap_100"
+    ],
+    [
+      "overlap_0",
+      "overlap_100",
+      "overlap_50"
+    ]
+  ],
+  "condition_order": [
+    "overlap_100",
+    "overlap_50",
+    "overlap_0"
+  ],
+  "mandatory_calls_per_seed": 4144,
+  "maximum_calls_per_seed": 4240,
+  "maximum_t1_calls_per_condition": 1072,
+  "missing_data_policy": "integrity_uncertainty_aborts",
+  "ordinary_rejection_policy": "evidence_complete_model_output_rejection_continues",
+  "outlier_policy": "none",
+  "public_model_id": "deepseek-v4-flash",
+  "replacement_count": 0,
+  "resume_count": 0,
+  "retry_count": 0,
+  "schema_version": "flood-falsification-public-preregistration-v1.1",
+  "seed_order": [
+    "fals_seed_01",
+    "fals_seed_02",
+    "fals_seed_03"
+  ],
+  "source_manifest_sha256": "98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78",
+  "study_name": "Flood Falsification Study v1.1 — Shifted Future Space Integrity Repair",
+  "t0_calls_per_seed": 1024,
+  "t1_initial_calls_per_condition": 1040,
+  "t1_optional_calls_per_condition": 32,
+  "width": 64,
+  "world_count": 16
+}

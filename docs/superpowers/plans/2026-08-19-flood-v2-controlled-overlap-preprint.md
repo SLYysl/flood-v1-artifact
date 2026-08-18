@@ -206,13 +206,13 @@ git commit -m "feat: add public-safe shifted snapshot exporter"
 **Files:**
 - Create: `artifact/shifted_overlap_v1_1/*`
 
-- [ ] **Step 1: Run the exporter once against the exact sealed aggregate**
+- [x] **Step 1: Run the exporter once against the exact sealed aggregate**
 
 Run `scripts/export_shifted_snapshot.py` with the exact read-only sealed aggregate as `--source-aggregate` and `artifact/shifted_overlap_v1_1` as `--output-dir`. Do not copy the source report, do not print its path, and do not modify its checkout.
 
 Expected stdout: `PASS: wrote allowlisted shifted-overlap snapshot`.
 
-- [ ] **Step 2: Verify fixed identities and headline values**
+- [x] **Step 2: Verify fixed identities and headline values**
 
 Run:
 
@@ -233,7 +233,7 @@ print("PASS: shifted snapshot identities and headline values")
 PY
 ```
 
-- [ ] **Step 3: Scan the exported bytes for blocked material**
+- [x] **Step 3: Scan the exported bytes for blocked material**
 
 Run: `python3 scripts/validate_public_release.py`
 

@@ -1,0 +1,61 @@
+{
+  "artifact_version": "2.0.0-preprint",
+  "files": [
+    {
+      "bytes": 1536,
+      "path": "evidence_identity.json",
+      "sha256": "31f5a841d23162934b9ff5e7ac31a224e1d3065582c6b81b4910b0a9b8e805fd"
+    },
+    {
+      "bytes": 14082,
+      "path": "per_observation_results.csv",
+      "sha256": "26dc021de14f801eb0305d0f9cb095df08386ef0c09c10bd6486c0277abcb351"
+    },
+    {
+      "bytes": 14337,
+      "path": "per_seed_summaries.json",
+      "sha256": "176e974dc6db3dfa5277c96dea3f20b4545fce9e0800f1c6ba587ca49de599ee"
+    },
+    {
+      "bytes": 1588,
+      "path": "public_preregistration.json",
+      "sha256": "991657fea437150e9f642510f1aad1e0c627b64fcad3981c808e0158f353d304"
+    },
+    {
+      "bytes": 8092,
+      "path": "reported_results.json",
+      "sha256": "75fdadc910dce2318113f2c48e9aeb29e68638dcbb843df003abd26c6d8e0ce4"
+    }
+  ],
+  "release_scope": "Sanitized analysis artifact for the controlled-overlap three-seed development study",
+  "schema_version": "flood-shifted-public-manifest-v1",
+  "source_evidence": {
+    "aggregate_identity_sha256": "52328b48d3a384267b3e43ac54c63a9278bf169917d002ec53146a4ba85bbd69",
+    "aggregate_report_sha256": "070f3344c4c6b46101c67678f6ee5e1cc941b8310d38fc6e82efb93c3491aaa8",
+    "cohort_identity_sha256": "80c2c0dfd6c43a973ab778a4a9885c678fde7c08d1161b3ccc1a3d99a291971d",
+    "implementation_commit": "6483dadb297bcadb2422fe268987b0d50df1cc1c",
+    "preregistration_manifest_sha256": "98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78",
+    "schema_version": "flood-shifted-evidence-identity-v1",
+    "seed_evidence": [
+      {
+        "identity_sha256": "9a0098d261efcd8df90715e9e8a6c89a5ba4ee88a174362df54298462bc2032d",
+        "report_sha256": "1052177f8ca2399cba6a2f11308880d4268bd64e11a8b967286007c310b95434",
+        "seed_id": "fals_seed_01",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      },
+      {
+        "identity_sha256": "b9c7477fd567c811b7f9f13346daa4a20732f92156fd611ab89a8f277e8775f2",
+        "report_sha256": "7118fbd20631d55835b202b3c3bdb7ee1a6b8d3f935954f01706230b9652b9c0",
+        "seed_id": "fals_seed_02",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      },
+      {
+        "identity_sha256": "c5370531806d68447d656bb26789d13d5619991ebdf188caba3fa57ef8ed24ab",
+        "report_sha256": "f64d67e262833a5fda51f10733e819937eaf9b57063d046982a476995675664f",
+        "seed_id": "fals_seed_03",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      }
+    ],
+    "statistics_sha256": "5bb6f783de4f6f2bb61c8aa964786b029a08cca6dff05480a7618a80304fea41"
+  }
+}

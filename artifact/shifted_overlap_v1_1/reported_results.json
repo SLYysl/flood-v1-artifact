@@ -1,0 +1,287 @@
+{
+  "all_useful_hits_receipt_bound": true,
+  "causal_rules": [
+    {
+      "observed_values": [
+        0
+      ],
+      "passed": true,
+      "rule_id": "ZERO_OVERLAP_USEFUL_HITS_ZERO"
+    },
+    {
+      "observed_values": [
+        48,
+        24,
+        0
+      ],
+      "passed": true,
+      "rule_id": "USEFUL_HITS_NONINCREASING"
+    },
+    {
+      "observed_values": [
+        48,
+        0
+      ],
+      "passed": true,
+      "rule_id": "USEFUL_HITS_ENDPOINT_STRICT"
+    },
+    {
+      "observed_values": [
+        103,
+        53,
+        0
+      ],
+      "passed": true,
+      "rule_id": "STEP_ADVANTAGE_NONINCREASING"
+    },
+    {
+      "observed_values": [
+        103,
+        0
+      ],
+      "passed": true,
+      "rule_id": "STEP_ADVANTAGE_ENDPOINT_STRICT"
+    },
+    {
+      "observed_values": [
+        0
+      ],
+      "passed": true,
+      "rule_id": "OUTSIDE_NEGATIVE_TRANSFER_ZERO"
+    }
+  ],
+  "compute": {
+    "full_charge_sum": {
+      "accounted_tokens": 19701942,
+      "calls": 18708,
+      "reserved_tokens": 23946240
+    },
+    "physical": {
+      "accounted_tokens": 13224526,
+      "calls": 12564,
+      "reserved_tokens": 16081920
+    },
+    "reserved_tokens_reporting_only": true,
+    "shared_t0_saved": {
+      "accounted_tokens": 6477416,
+      "calls": 6144,
+      "reserved_tokens": 7864320
+    },
+    "total_token_gate": "none"
+  },
+  "conditions": [
+    {
+      "cold": {
+        "failed_probes": 48,
+        "post_reveal_calls": 48,
+        "post_reveal_task_steps": 144,
+        "post_reveal_tokens": 39132,
+        "success_count": 48
+      },
+      "compute": {
+        "condition_t1": {
+          "accounted_tokens": 3326328,
+          "calls": 3161,
+          "reserved_tokens": 4046080
+        },
+        "full_charge": {
+          "accounted_tokens": 6565036,
+          "calls": 6233,
+          "reserved_tokens": 7978240
+        },
+        "shared_t0": {
+          "accounted_tokens": 3238708,
+          "calls": 3072,
+          "reserved_tokens": 3932160
+        }
+      },
+      "condition": "overlap_100",
+      "flood": {
+        "failed_probes": 0,
+        "post_reveal_calls": 41,
+        "post_reveal_task_steps": 41,
+        "post_reveal_tokens": 33512,
+        "success_count": 48
+      },
+      "on_demand": {
+        "failed_probes": 3071,
+        "post_reveal_calls": 3072,
+        "post_reveal_task_steps": 9213,
+        "post_reveal_tokens": 3253684,
+        "success_count": 48
+      },
+      "outside_negative_transfer_count": 0,
+      "step_advantage": 103,
+      "useful_hits": 48
+    },
+    {
+      "cold": {
+        "failed_probes": 48,
+        "post_reveal_calls": 48,
+        "post_reveal_task_steps": 144,
+        "post_reveal_tokens": 39109,
+        "success_count": 48
+      },
+      "compute": {
+        "condition_t1": {
+          "accounted_tokens": 3326550,
+          "calls": 3163,
+          "reserved_tokens": 4048640
+        },
+        "full_charge": {
+          "accounted_tokens": 6565258,
+          "calls": 6235,
+          "reserved_tokens": 7980800
+        },
+        "shared_t0": {
+          "accounted_tokens": 3238708,
+          "calls": 3072,
+          "reserved_tokens": 3932160
+        }
+      },
+      "condition": "overlap_50",
+      "flood": {
+        "failed_probes": 24,
+        "post_reveal_calls": 43,
+        "post_reveal_task_steps": 91,
+        "post_reveal_tokens": 35122,
+        "success_count": 48
+      },
+      "on_demand": {
+        "failed_probes": 3071,
+        "post_reveal_calls": 3072,
+        "post_reveal_task_steps": 9213,
+        "post_reveal_tokens": 3252319,
+        "success_count": 48
+      },
+      "outside_negative_transfer_count": 0,
+      "step_advantage": 53,
+      "useful_hits": 24
+    },
+    {
+      "cold": {
+        "failed_probes": 48,
+        "post_reveal_calls": 48,
+        "post_reveal_task_steps": 144,
+        "post_reveal_tokens": 39156,
+        "success_count": 48
+      },
+      "compute": {
+        "condition_t1": {
+          "accounted_tokens": 3332940,
+          "calls": 3168,
+          "reserved_tokens": 4055040
+        },
+        "full_charge": {
+          "accounted_tokens": 6571648,
+          "calls": 6240,
+          "reserved_tokens": 7987200
+        },
+        "shared_t0": {
+          "accounted_tokens": 3238708,
+          "calls": 3072,
+          "reserved_tokens": 3932160
+        }
+      },
+      "condition": "overlap_0",
+      "flood": {
+        "failed_probes": 48,
+        "post_reveal_calls": 48,
+        "post_reveal_task_steps": 144,
+        "post_reveal_tokens": 39276,
+        "success_count": 48
+      },
+      "on_demand": {
+        "failed_probes": 3071,
+        "post_reveal_calls": 3072,
+        "post_reveal_task_steps": 9213,
+        "post_reveal_tokens": 3254508,
+        "success_count": 48
+      },
+      "outside_negative_transfer_count": 0,
+      "step_advantage": 0,
+      "useful_hits": 0
+    }
+  ],
+  "evidence_boundary": {
+    "cleanup_valid": true,
+    "disjointness_valid": true,
+    "evidence_class": "DEVELOPMENT_EVIDENCE",
+    "fog_integration": false,
+    "formal_evidence": false,
+    "permissions_valid": true,
+    "redaction_valid": true,
+    "replay_valid": true,
+    "terminal": "DEVELOPMENT_FLOOD_CAUSAL_EXPLANATION_SURVIVES"
+  },
+  "ordinary_rejection_counts": [
+    {
+      "arm": "on_demand_64",
+      "condition": "overlap_0",
+      "count": 1,
+      "effect_stage": "t1_on_demand",
+      "rejection_code": "FINISH_REASON_INVALID",
+      "rejection_stage": "response_choice",
+      "seed_id": "fals_seed_01"
+    },
+    {
+      "arm": "flood_64",
+      "condition": null,
+      "count": 1,
+      "effect_stage": "t0_explore",
+      "rejection_code": "PROPOSAL_INDEX_MISMATCH",
+      "rejection_stage": "proposal_binding",
+      "seed_id": "fals_seed_03"
+    },
+    {
+      "arm": "on_demand_64",
+      "condition": "overlap_100",
+      "count": 1,
+      "effect_stage": "t1_on_demand",
+      "rejection_code": "EFFECT_PROPOSAL_BINDING_INVALID",
+      "rejection_stage": "proposal_binding",
+      "seed_id": "fals_seed_03"
+    },
+    {
+      "arm": "on_demand_64",
+      "condition": "overlap_50",
+      "count": 1,
+      "effect_stage": "t1_on_demand",
+      "rejection_code": "EXTRA_FIELD_FORBIDDEN",
+      "rejection_stage": "proposal_wire",
+      "seed_id": "fals_seed_03"
+    }
+  ],
+  "outside_negative_transfer_count": 0,
+  "provenance": {
+    "aggregate_identity_sha256": "52328b48d3a384267b3e43ac54c63a9278bf169917d002ec53146a4ba85bbd69",
+    "aggregate_report_sha256": "070f3344c4c6b46101c67678f6ee5e1cc941b8310d38fc6e82efb93c3491aaa8",
+    "cohort_identity_sha256": "80c2c0dfd6c43a973ab778a4a9885c678fde7c08d1161b3ccc1a3d99a291971d",
+    "implementation_commit": "6483dadb297bcadb2422fe268987b0d50df1cc1c",
+    "preregistration_manifest_sha256": "98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78",
+    "schema_version": "flood-shifted-evidence-identity-v1",
+    "seed_evidence": [
+      {
+        "identity_sha256": "9a0098d261efcd8df90715e9e8a6c89a5ba4ee88a174362df54298462bc2032d",
+        "report_sha256": "1052177f8ca2399cba6a2f11308880d4268bd64e11a8b967286007c310b95434",
+        "seed_id": "fals_seed_01",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      },
+      {
+        "identity_sha256": "b9c7477fd567c811b7f9f13346daa4a20732f92156fd611ab89a8f277e8775f2",
+        "report_sha256": "7118fbd20631d55835b202b3c3bdb7ee1a6b8d3f935954f01706230b9652b9c0",
+        "seed_id": "fals_seed_02",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      },
+      {
+        "identity_sha256": "c5370531806d68447d656bb26789d13d5619991ebdf188caba3fa57ef8ed24ab",
+        "report_sha256": "f64d67e262833a5fda51f10733e819937eaf9b57063d046982a476995675664f",
+        "seed_id": "fals_seed_03",
+        "terminal": "DEVELOPMENT_FLOOD_FALSIFICATION_SEED_COMPLETED"
+      }
+    ],
+    "statistics_sha256": "5bb6f783de4f6f2bb61c8aa964786b029a08cca6dff05480a7618a80304fea41"
+  },
+  "schema_version": "flood-shifted-public-reproduction-v1",
+  "study_name": "Flood Falsification Study v1.1 — Shifted Future Space Integrity Repair"
+}

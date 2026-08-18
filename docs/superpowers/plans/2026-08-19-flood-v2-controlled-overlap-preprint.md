@@ -725,7 +725,7 @@ State the strongest alternative explanation, then test for hidden future access,
 
 Patch only the affected files, rerun the complete test/build/safety suite, and mark each finding `resolved`, `accepted limitation`, or `disagreed with evidence`. A critical finding cannot remain unresolved.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add reviews paper artifact scripts tests README.md CURRENT_STATE.md

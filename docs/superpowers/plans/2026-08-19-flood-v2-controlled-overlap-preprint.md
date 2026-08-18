@@ -479,7 +479,7 @@ git commit -m "chore: add v2 public safety and licensing"
 - Create: `scripts/check_citations.py`
 - Create: `tests/test_citations.py`
 
-- [ ] **Step 1: Verify every retained source against a primary page**
+- [x] **Step 1: Verify every retained source against a primary page**
 
 Use official arXiv abstract pages, proceedings pages, or publisher DOI records. Cover exactly these comparison groups:
 
@@ -491,7 +491,7 @@ Use official arXiv abstract pages, proceedings pages, or publisher DOI records. 
 
 Retain an existing BibTeX entry only when its title, author list, year, and identifier resolve. Remove any unresolved entry. Record the verification URL and checked date in `paper/citation_audit.md`; paraphrase source claims and quote no more than necessary.
 
-- [ ] **Step 2: Write failing offline citation tests**
+- [x] **Step 2: Write failing offline citation tests**
 
 ```python
 def test_every_citation_key_resolves_once(self):
@@ -506,7 +506,7 @@ def test_claim_ledger_has_no_unresolved_rows(self):
     self.assertTrue(all(row["status"] == "verified" for row in rows))
 ```
 
-- [ ] **Step 3: Implement the checker and claim ledger**
+- [x] **Step 3: Implement the checker and claim ledger**
 
 The checker parses `\cite{...}`/`\citep{...}`/`\citet{...}` and BibTeX entry keys without third-party dependencies. The ledger columns are:
 
@@ -516,7 +516,7 @@ claim_id,section,claim_type,claim_summary,evidence_pointer,status
 
 Use `claim_type=internal` for released-data claims and `claim_type=external` for literature claims. Every row must point to a released file/field or verified citation key.
 
-- [ ] **Step 4: Run citation checks**
+- [x] **Step 4: Run citation checks**
 
 Run these separately:
 

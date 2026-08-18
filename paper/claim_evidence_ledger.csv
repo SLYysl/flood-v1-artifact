@@ -1,0 +1,32 @@
+claim_id,section,claim_type,claim_summary,evidence_pointer,status
+I01,Experimental Design,internal,The design contains three conditions by three seeds by sixteen paired positions,artifact/shifted_overlap_v1_1/public_preregistration.json#condition_order;seed_order;world_count,verified
+I02,Experimental Design,internal,The condition execution orders form the frozen Latin square,artifact/shifted_overlap_v1_1/public_preregistration.json#condition_execution_order,verified
+I03,Experimental Design,internal,The seven decision requirements include monotonicity endpoints negative transfer and receipt binding,artifact/shifted_overlap_v1_1/public_preregistration.json#causal_rule_ids,verified
+I04,Experimental Design,internal,Useful hit and task-step advantage are paired integer sums with no outlier removal,protocol/shifted_overlap_v1_1.md#Receipt admission and exact estimands,verified
+I05,Results,internal,Useful hits across 100 percent 50 percent and zero overlap are 48 24 and 0,artifact/shifted_overlap_v1_1/reported_results.json#conditions.useful_hits,verified
+I06,Results,internal,Cold-minus-Flood post-reveal task-step advantages are 103 53 and 0,artifact/shifted_overlap_v1_1/reported_results.json#conditions.step_advantage,verified
+I07,Results,internal,Every arm succeeds on all 48 records in every overlap condition,artifact/shifted_overlap_v1_1/reported_results.json#conditions.*.success_count,verified
+I08,Results,internal,The outside Cold-success Flood-failure diagnostic is zero,artifact/shifted_overlap_v1_1/reported_results.json#outside_negative_transfer_count,verified
+I09,Results,internal,Every counted useful hit passed the receipt-binding gate,artifact/shifted_overlap_v1_1/reported_results.json#all_useful_hits_receipt_bound,verified
+I10,Results,internal,Physical accounting records 12564 calls and 13224526 accounted tokens,artifact/shifted_overlap_v1_1/reported_results.json#compute.physical,verified
+I11,Results,internal,Full-charge accounting records 18708 calls and 19701942 accounted tokens,artifact/shifted_overlap_v1_1/reported_results.json#compute.full_charge_sum,verified
+I12,Reliability,internal,Four ordinary rejection records remain in the evidence,artifact/shifted_overlap_v1_1/per_seed_summaries.json#ordinary_rejection_counts,verified
+I13,Limitations,internal,The source classifies the study as development evidence with formal evidence false,artifact/shifted_overlap_v1_1/reported_results.json#evidence_boundary,verified
+E01,Related Work,external,Multiscalar processors execute task-sized program regions speculatively,sohi1995multiscalar,verified
+E02,Related Work,external,Speculative tool-call systems overlap predicted tool work with an in-flight known request,nichols2025spectools,verified
+E03,Related Work,external,PASTE isolates speculative tool results until a generated call confirms them,sui2026paste,verified
+E04,Related Work,external,Memory-augmented agent speculation predicts next actions during trajectory idle time,li2026specmemory,verified
+E05,Related Work,external,ReAct interleaves reasoning and environment actions for a revealed task,yao2022react,verified
+E06,Related Work,external,Tree of Thoughts searches and evaluates multiple reasoning paths for a revealed problem,yao2023tot,verified
+E07,Related Work,external,Reflexion carries linguistic feedback through episodic memory across attempts,shinn2023reflexion,verified
+E08,Related Work,external,ExpeL extracts reusable experience from prior task trajectories,zhao2023expel,verified
+E09,Related Work,external,Self-consistency samples multiple reasoning paths and aggregates their answers,wang2022selfconsistency,verified
+E10,Related Work,external,Compute-optimal test-time allocation depends on prompt difficulty,snell2024testtime,verified
+E11,Related Work,external,Repeated sampling expands verified solution coverage with inference compute,brown2024monkeys,verified
+E12,Related Work,external,World Models learns a compact environment model usable for imagined rollouts,ha2018worldmodels,verified
+E13,Related Work,external,Dreamer learns behavior through trajectories imagined in latent state,hafner2019dreamer,verified
+E14,Related Work,external,Proactive Agent studies assistance initiated before an explicit instruction,lu2024proactive,verified
+E15,Related Work,external,ProAct spends idle-time compute on predicted future needs and evidence acquisition,hu2026proact,verified
+E16,Related Work,external,SWE-bench evaluates repository edits against real issue resolution tasks,jimenez2023swebench,verified
+E17,Related Work,external,SWE-agent uses an agent-computer interface to edit repositories and execute tests,yang2024sweagent,verified
+E18,Related Work,external,Voyager stores environment-tested executable skills and uses execution feedback,wang2023voyager,verified

@@ -663,7 +663,7 @@ python3 scripts/validate_public_release.py
 
 Expected: all v1 and v2 tests pass and the full release scan passes.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add scripts/build_v2_release.py tests/test_v2_release.py .gitignore paper/Flood_v2_Preprint.pdf paper/Flood_v2_arXiv_Source.tar.gz paper/SHA256SUMS
@@ -705,23 +705,23 @@ git commit -m "docs: prepare Flood v2 public release metadata"
 - Create: `reviews/devils_advocate_review.md`
 - Modify: manuscript/artifact files only when a specific finding requires it
 
-- [ ] **Step 1: Apply the C3 appendix gate once, read-only**
+- [x] **Step 1: Apply the C3 appendix gate once, read-only**
 
 Read the live C3 checkpoint and sealed terminal files without pulling, running, modifying, interrupting, or contacting its active Codex. Include a C3 result only if it is sealed, directly tests a paper hypothesis, and uses a comparable unit of analysis. Otherwise record `excluded by design gate`; current width-16 identity or three-fixture candidate-sampling work is insufficient by itself.
 
-- [ ] **Step 2: Freeze one review target**
+- [x] **Step 2: Freeze one review target**
 
 Record the exact Git commit plus SHA-256 of `paper/Flood_v2_Preprint.pdf`, `artifact/shifted_overlap_v1_1/reported_results.json`, and the arXiv source bundle at the top of both review files.
 
-- [ ] **Step 3: Perform methodology review**
+- [x] **Step 3: Perform methodology review**
 
 Check preregistration timing, estimator definitions, pairing, three-seed inference boundary, arm roles, zero-overlap interpretations, compute accounting, missing-data policy, contamination/disjointness evidence, and public reproduction. Every issue includes severity, manuscript location, evidence, and an exact correction.
 
-- [ ] **Step 4: Perform devil's-advocate review**
+- [x] **Step 4: Perform devil's-advocate review**
 
 State the strongest alternative explanation, then test for hidden future access, tautological overlap construction, denominator inflation, pseudo-replication, selective baseline reporting, compute concealment, synthetic-family overreach, artifact leakage, and dependence on unreported private execution.
 
-- [ ] **Step 5: Resolve every critical finding**
+- [x] **Step 5: Resolve every critical finding**
 
 Patch only the affected files, rerun the complete test/build/safety suite, and mark each finding `resolved`, `accepted limitation`, or `disagreed with evidence`. A critical finding cannot remain unresolved.
 

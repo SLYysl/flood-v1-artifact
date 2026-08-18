@@ -343,7 +343,7 @@ Run: `python3 -m unittest tests.test_reproduction tests.test_shifted_reproductio
 
 Expected: all tests pass, preserving v1 values and matching all v2 locked values.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add scripts/reproduce_shifted.py tests/test_shifted_reproduction.py protocol/shifted_overlap_v1_1.md
@@ -359,7 +359,7 @@ git commit -m "feat: reproduce controlled-overlap results"
 - Create: `paper/source/generated/shifted_figure.tex`
 - Create: `paper/source/figures/flood_mechanism.tex`
 
-- [ ] **Step 1: Write the failing generation test**
+- [x] **Step 1: Write the failing generation test**
 
 ```python
 def test_generated_tex_contains_locked_descriptive_values(self):
@@ -372,13 +372,13 @@ def test_generated_tex_contains_locked_descriptive_values(self):
         self.assertIn("Sealed descriptive totals", figure)
 ```
 
-- [ ] **Step 2: Run the test to verify failure**
+- [x] **Step 2: Run the test to verify failure**
 
 Run: `python3 -m unittest tests.test_shifted_figures -v`
 
 Expected: import failure because the figure builder does not exist.
 
-- [ ] **Step 3: Implement deterministic LaTeX generation**
+- [x] **Step 3: Implement deterministic LaTeX generation**
 
 `build_outputs(output_dir)` calls `reproduce()` and writes:
 
@@ -389,7 +389,7 @@ Expected: import failure because the figure builder does not exist.
 
 The static mechanism figure contains only six nodes: pre-reveal candidate execution, verified receipt, reveal, match, useful reuse, and Cold fallback.
 
-- [ ] **Step 4: Generate and test**
+- [x] **Step 4: Generate and test**
 
 Run:
 

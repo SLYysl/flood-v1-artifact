@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[
+    node distance=8mm and 9mm,
+    stage/.style={draw, rounded corners, align=center, minimum height=9mm,
+      minimum width=23mm, fill=OIblue!10},
+    decision/.style={draw, diamond, aspect=1.8, align=center,
+      inner sep=1.5pt, fill=OIorange!15},
+    outcome/.style={draw, rounded corners, align=center, minimum height=9mm,
+      minimum width=20mm},
+    flow/.style={-Latex, thick}
+  ]
+    \node[stage] (execute) {pre-reveal\\candidate execution};
+    \node[stage, right=of execute] (receipt) {verified\\receipt};
+    \node[stage, right=of receipt] (reveal) {reveal};
+    \node[decision, right=of reveal] (match) {match?};
+    \node[outcome, above right=5mm and 10mm of match, fill=OIblue!15]
+      (reuse) {useful reuse};
+    \node[outcome, below right=5mm and 10mm of match, fill=black!5]
+      (cold) {Cold fallback};
+    \draw[flow] (execute) -- (receipt);
+    \draw[flow] (receipt) -- (reveal);
+    \draw[flow] (reveal) -- (match);
+    \draw[flow] (match) -- node[above left] {yes} (reuse);
+    \draw[flow] (match) -- node[below left] {no} (cold);
+  \end{tikzpicture}
+  \caption{Flood's operational boundary. Only verified pre-reveal receipts can
+  cross reveal; an unmatched task takes the registered Cold fallback.}
+  \label{fig:flood-mechanism}
+\end{figure*}

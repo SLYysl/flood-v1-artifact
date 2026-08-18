@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Generate data-bound LaTeX tables and figures for the Flood v2 paper."""
 
 from __future__ import annotations

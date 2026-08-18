@@ -400,7 +400,7 @@ python3 -m unittest tests.test_shifted_figures -v
 
 Expected: generated files match committed files exactly and tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/build_shifted_figures.py tests/test_shifted_figures.py paper/source/generated paper/source/figures/flood_mechanism.tex
@@ -418,17 +418,17 @@ git commit -m "feat: generate controlled-overlap paper figures"
 - Create: `.zenodo.json`
 - Modify: `CITATION.cff`
 
-- [ ] **Step 1: Write failing public-safety tests**
+- [x] **Step 1: Write failing public-safety tests**
 
 Add assertions that both public manifests verify, every manifest path remains under its declared artifact root, the v2 CSV header is exact, the v2 source bundle contains no absolute path, and release code files carry an SPDX MIT identifier.
 
-- [ ] **Step 2: Run the test to verify failure**
+- [x] **Step 2: Run the test to verify failure**
 
 Run: `python3 -m unittest tests.test_public_safety -v`
 
 Expected: failure because only the v1 manifest is currently discovered and license metadata is absent.
 
-- [ ] **Step 3: Generalize manifest verification**
+- [x] **Step 3: Generalize manifest verification**
 
 Replace the single hard-coded manifest with discovery of:
 
@@ -441,7 +441,7 @@ MANIFESTS = (
 
 Keep path traversal fail-closed. Scan tar members as names and decoded text where applicable. Preserve every existing blocked pattern and add `source_report_path`, `t0_world_id`, `revealed_world_id`, and `source-aggregate` as blocked strings in released data files while allowing the exporter source code to name its CLI flag.
 
-- [ ] **Step 4: Add exact license mapping and release metadata**
+- [x] **Step 4: Add exact license mapping and release metadata**
 
 Set:
 
@@ -452,7 +452,7 @@ MIT: scripts, tests, generated-code tooling
 
 Use title `Flood: Shifting Verified Work Before Task Reveal Under Controlled Overlap`, version `2.0.0-preprint`, author `ShiLin Yin`, repository `https://github.com/SLYysl/flood-v1-artifact`, and record-level Zenodo license `cc-by-4.0`. Do not insert a DOI before Zenodo mints one.
 
-- [ ] **Step 5: Run safety checks**
+- [x] **Step 5: Run safety checks**
 
 Run:
 

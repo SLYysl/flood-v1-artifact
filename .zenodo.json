@@ -1,0 +1,29 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "Independent Researcher",
+      "name": "Yin, ShiLin"
+    }
+  ],
+  "description": "Public analysis artifact and preprint for a frozen three-seed synthetic study of verified pre-reveal execution under controlled 100%, 50%, and 0% overlap. The release supports analysis reproduction; it does not include private provider payloads or an end-to-end private Harness rerun.",
+  "keywords": [
+    "AI agents",
+    "speculative execution",
+    "test-time compute",
+    "controlled overlap",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "publication_type": "article",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/SLYysl/flood-v1-artifact",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "Flood: Shifting Verified Work Before Task Reveal Under Controlled Overlap",
+  "upload_type": "publication",
+  "version": "2.0.0-preprint"
+}

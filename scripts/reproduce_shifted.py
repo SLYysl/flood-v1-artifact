@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Recompute the controlled-overlap Flood results from public files only."""
 
 from __future__ import annotations

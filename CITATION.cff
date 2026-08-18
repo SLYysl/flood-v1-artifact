@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the Flood preprint and this repository."
-title: "Flood v1 Public Artifact: Harness-Multiplied Executable Futures Before Task Reveal"
-type: dataset
-version: 1.0.0
-date-released: 2026-08-10
+title: "Flood: Shifting Verified Work Before Task Reveal Under Controlled Overlap"
+type: article
+version: 2.0.0-preprint
+date-released: 2026-08-19
 authors:
   - family-names: Yin
     given-names: ShiLin
@@ -11,9 +11,10 @@ authors:
     affiliation: Independent Researcher
 repository-code: "https://github.com/SLYysl/flood-v1-artifact"
 url: "https://github.com/SLYysl/flood-v1-artifact"
+license: CC-BY-4.0
 keywords:
   - AI agents
   - speculative execution
-  - executable futures
-  - multi-agent systems
+  - controlled overlap
+  - test-time compute
   - reproducibility

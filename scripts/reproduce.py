@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Recompute the public Flood v1 results from sanitized artifact rows."""
 
 from __future__ import annotations

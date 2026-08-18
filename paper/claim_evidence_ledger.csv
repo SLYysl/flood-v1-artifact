@@ -12,6 +12,7 @@ I10,Results,internal,Physical accounting records 12564 calls and 13224526 accoun
 I11,Results,internal,Full-charge accounting records 18708 calls and 19701942 accounted tokens,artifact/shifted_overlap_v1_1/reported_results.json#compute.full_charge_sum,verified
 I12,Reliability,internal,Four ordinary rejection records remain in the evidence,artifact/shifted_overlap_v1_1/per_seed_summaries.json#ordinary_rejection_counts,verified
 I13,Limitations,internal,The source classifies the study as development evidence with formal evidence false,artifact/shifted_overlap_v1_1/reported_results.json#evidence_boundary,verified
+I14,Results,internal,Arm-specific physical and per-condition full-charge compute totals expose Flood Cold and OnDemand costs,artifact/shifted_overlap_v1_1/per_seed_summaries.json#seed_condition_summaries.*.compute;flood;cold;on_demand,verified
 E01,Related Work,external,Multiscalar processors execute task-sized program regions speculatively,sohi1995multiscalar,verified
 E02,Related Work,external,Speculative tool-call systems overlap predicted tool work with an in-flight known request,nichols2025spectools,verified
 E03,Related Work,external,PASTE isolates speculative tool results until a generated call confirms them,sui2026paste,verified

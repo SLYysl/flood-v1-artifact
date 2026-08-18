@@ -98,8 +98,11 @@ negative outcome and is not silently removed.
 
 The preregistration-manifest SHA-256 is
 `98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78`.
-The sealed aggregate binds that digest. The manifest named these seven
-requirements before execution:
+The source evidence records that internal manifest as frozen before provider
+execution, and the sealed aggregate binds its digest. The public artifact
+contains a sanitized projection, not the private manifest or execution
+transcript, so it does not provide an independent external timestamp for that
+chronology. The internal manifest named these seven requirements:
 
 1. `ZERO_OVERLAP_USEFUL_HITS_ZERO`;
 2. `USEFUL_HITS_NONINCREASING`;

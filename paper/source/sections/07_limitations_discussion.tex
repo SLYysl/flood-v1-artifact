@@ -54,7 +54,10 @@ observations, seed summaries, frozen rules, compute ledgers, and cryptographic
 identities. A reader can recompute every table and decision requirement. The
 release cannot issue the original provider calls or recreate private generated
 environments. Analysis reproduction and provider-execution reproduction remain
-separate claims.
+separate claims. It also cannot independently inspect the private source
+manifest or provider-execution transcript. The reported pre-execution timing,
+replay, and disjointness checks are cryptographically bound source assertions,
+not checks that a public reader can rerun from this package.
 
 The source reports replay, disjointness, permission, redaction, and cleanup
 validity. These checks do not constitute a security proof. The study does not

@@ -33,7 +33,9 @@ The hits comprised 41 checkpoints and seven completions. At 50\% overlap, the
 24 records drawn from $T_0$ produced 19 checkpoint hits and five completion
 hits; the 24 outside records produced misses. All 48 records at zero overlap
 missed and used the cold fallback. Thus $U(c)$ followed the constructed origin
-counts exactly in the sealed records.
+counts exactly in the sealed records. This exact 48/24/0 sequence verifies the
+overlap manipulation and receipt-admission path; it is not by itself evidence
+of improved task performance.
 
 Each seed repeated the useful-hit totals 16, 8, and 0. Seed-level task-step
 advantages were $(34,18,0)$, $(35,18,0)$, and $(34,17,0)$ in seed order.
@@ -105,6 +107,15 @@ Physical accounting charged the shared $T_0$ inventory once per seed, yielding
 accounting assigned that inventory to every condition, yielding 18,708 calls
 and 19,701,942 tokens. The difference is 6,144 calls and 6,477,416 tokens. Both
 figures describe the same execution under different allocation conventions.
+
+Arm-specific physical totals make the cost contrast explicit. Across all three
+conditions, Flood charged its shared $T_0$ inventory once plus its post-reveal
+work: 3,204 calls and 3,346,618 accounted tokens. Cold charged 144 calls and
+117,397 tokens; OnDemand charged 9,216 calls and 9,760,511 tokens. If the shared
+inventory is charged separately to each condition, Flood used 3,113, 3,115,
+and 3,120 calls and 3,272,220, 3,273,830, and 3,277,984 tokens at 100\%, 50\%,
+and 0\% overlap, respectively. Cold's corresponding per-condition totals remain
+48 calls and 39,132, 39,109, and 39,156 tokens.
 
 Flood does not demonstrate a total-compute advantage. The supported
 interpretation concerns the location of useful work relative to reveal. At

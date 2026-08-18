@@ -6,8 +6,10 @@
 
 The experiment asks whether verified candidate execution before reveal reduces
 work remaining after reveal, and whether that reduction disappears as overlap
-with the candidate space reaches zero. The preregistration manifest was frozen
-before execution. Its SHA-256 is
+with the candidate space reaches zero. The source evidence records an internal
+pre-execution manifest as frozen before provider execution. The public artifact
+releases a sanitized projection and the source digest, rather than the private
+manifest or execution transcript. The digest is
 \begin{center}
 \small\texttt{98a9f689473a6ac5fbfb603bcc08dbb2bc75734285d657485fd45f80010b3b78}.
 \end{center}
@@ -19,10 +21,11 @@ The implementation commit is
 \texttt{6483dadb297bcadb2422fe268987b0d50df1cc1c}. The source labels the study
 \devEvidence{} and records \texttt{formal\_evidence=false}.
 
-The manifest froze decision requirements, condition order, generator seeds,
-call limits, missing-data behavior, and the absence of outlier removal. The
-numeric sequences reported in \cref{sec:results} are observations. They were
-not written into the hypotheses after execution.
+The internal manifest froze decision requirements, condition order, generator
+seeds, call limits, missing-data behavior, and the absence of outlier removal.
+The public package does not provide an external timestamp from which a reader
+can independently establish that chronology. The numeric sequences reported in
+\cref{sec:results} are observations; they were not written into the manifest.
 
 \subsection{Synthetic task family and overlap intervention}
 
@@ -30,7 +33,8 @@ Three frozen generator seeds each instantiate 16 paired positions. Each seed
 and position appears under three conditions, producing 48 records per condition
 and 144 records in total. A record contains the same paired arm outcomes used
 for all estimands. The seeds fix generated instances; they do not represent a
-random sample from a natural task population.
+random sample from a natural task population. The 144 rows are structured
+within-seed observations, not 144 independent experimental replications.
 
 The intervention controls whether a revealed task originates inside the
 candidate execution space registered at $T_0$:
@@ -45,7 +49,9 @@ candidate execution space registered at $T_0$:
 The three seeds use the condition orders $(100,50,0)$, $(50,0,100)$, and
 $(0,100,50)$. This Latin square balances first, second, and third execution
 positions across conditions. The public rows preserve each original execution
-index. The protocol allows no replacement, borrowing, retry, or resume.
+index. It does not estimate an order effect from three seeds. Conditions within
+a seed also share the same $T_0$ inventory and therefore are not independent.
+The protocol allows no replacement, borrowing, retry, or resume.
 
 \subsection{Arms and causal roles}
 
@@ -84,7 +90,10 @@ U(c)=\sum_s\sum_p u(c,s,p).
 \label{eq:useful-hits}
 \end{equation}
 
-A counted hit must name an admitted pre-reveal receipt. Let
+A counted hit must name an admitted pre-reveal receipt.
+$U(c)$ is a manipulation-and-admission check: the constructed origin pattern
+sets how many records can select a compatible receipt, so it is not an
+independent effectiveness endpoint. Let
 $S_a(c,s,p)$ denote post-reveal task steps for arm $a$. We define
 
 \begin{equation}

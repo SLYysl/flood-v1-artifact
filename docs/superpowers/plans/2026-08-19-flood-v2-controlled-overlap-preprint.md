@@ -112,7 +112,7 @@ git commit -m "docs: approve Flood v2 implementation plan"
 - Create: `scripts/export_shifted_snapshot.py`
 - Create: `tests/test_shifted_export.py`
 
-- [ ] **Step 1: Write the failing exporter tests**
+- [x] **Step 1: Write the failing exporter tests**
 
 The test builds an in-memory three-seed by three-condition by sixteen-position aggregate and asserts:
 
@@ -146,13 +146,13 @@ class ShiftedExportTests(unittest.TestCase):
             self.assertNotIn(forbidden, serialized)
 ```
 
-- [ ] **Step 2: Run the tests to verify failure**
+- [x] **Step 2: Run the tests to verify failure**
 
 Run: `python3 -m unittest tests.test_shifted_export -v`
 
 Expected: import failure because `scripts.export_shifted_snapshot` does not exist.
 
-- [ ] **Step 3: Implement the exporter**
+- [x] **Step 3: Implement the exporter**
 
 Expose this interface and fail closed on any shape mismatch:
 
@@ -188,13 +188,13 @@ cold_post_reveal_task_steps,cold_post_reveal_tokens,cold_failed_probes
 
 Do not serialize world IDs, request IDs, source paths, raw calls, receipts, prompts, completion times, or provider payloads. Compute the source report SHA-256 from bytes, and record the known aggregate identity from its parent directory name without recording the directory path.
 
-- [ ] **Step 4: Run exporter tests**
+- [x] **Step 4: Run exporter tests**
 
 Run: `python3 -m unittest tests.test_shifted_export -v`
 
 Expected: all exporter tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/export_shifted_snapshot.py tests/test_shifted_export.py

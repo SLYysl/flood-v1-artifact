@@ -1,4 +1,4 @@
-# v2.0.0-preprint — prepared, distribution pending
+# v2.0.0-preprint — published 19 August 2026
 
 - Title: **Flood: Shifting Verified Work Before Task Reveal Under Controlled
   Overlap**
@@ -33,10 +33,11 @@ Boundaries:
   identifiers, and host paths remain excluded;
 - FOG, DMN, and unsealed or non-comparable C3 results remain outside the paper.
 
-Distribution is a separate gate. The v2 tag, GitHub Release, Zenodo ingestion,
-DOI, and arXiv submission are pending explicit confirmation of the verified
-package. The confirmed GitHub v2 release is intended to be the first public
-timestamp for this version; the DOI will be added only after Zenodo ingestion.
+The immutable scientific package was published under tag `v2.0.0-preprint` as
+the first public timestamp for this version. Zenodo record
+[`22004500`](https://zenodo.org/records/22004500) assigns version DOI
+[`10.5281/zenodo.22004500`](https://doi.org/10.5281/zenodo.22004500). arXiv
+submission remains a separate distribution step.
 
 License: manuscript/data/documentation under CC BY 4.0; code under MIT.
 

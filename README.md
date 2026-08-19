@@ -6,6 +6,7 @@ ShiLin Yin.
 
 [Read the v2 preprint PDF](paper/Flood_v2_Preprint.pdf) ·
 [Download the v2 arXiv source bundle](paper/Flood_v2_arXiv_Source.tar.gz) ·
+[Zenodo DOI: 10.5281/zenodo.22004500](https://doi.org/10.5281/zenodo.22004500) ·
 [Read the frozen protocol](protocol/shifted_overlap_v1_1.md)
 
 ## Primary claim
@@ -116,11 +117,12 @@ and implementation commit `b90b429a175b60c209823a5470b49711734baf07`.
 
 ## Release and license status
 
-The research package is being prepared independently of its distribution
-status. A DOI remains pending until a confirmed GitHub v2 release is ingested
-by Zenodo. That GitHub release is intended to provide the first public
-timestamp for version 2.0.0-preprint; it has not been triggered by the build
-steps in this branch.
+Version `v2.0.0-preprint` was published as a
+[GitHub Release](https://github.com/SLYysl/flood-v1-artifact/releases/tag/v2.0.0-preprint)
+on 19 August 2026, providing its first public timestamp. Zenodo ingested that
+release as [record 22004500](https://zenodo.org/records/22004500), with version
+DOI [`10.5281/zenodo.22004500`](https://doi.org/10.5281/zenodo.22004500).
+The arXiv source bundle remains byte-identical to the release asset.
 
 The manuscript, public data, protocols, README, release notes, generated
 figures, and review documents are CC BY 4.0. Python scripts, tests, and
